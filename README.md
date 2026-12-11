@@ -667,7 +667,7 @@ rot120에서는 첫 항이 0이고 둘째 항이 3(s_B − s_C)로, s_A에 수�
 | 6 강탄성 스커미온 격자 | `... 6` | `paper_fig6_ferroelastic_lattice.pdf` | `skx_box6_states.npz`, `skx_bisector_state.npz`, `skx_shear_fine_summary.csv`, `skx_bisector_final.csv` |
 | S1 모드 모식도 | `... S1` | `paper_figS1_modes_schematic.pdf` | — |
 
-승인 대기 미리보기: `--alt-colours 2 4 6` → `*_altcol.*`(부격자 색 이외의 계열을 검정·초록으로), `model` → `preview_fig1_model_panel.*`(그림 1의 모형 패널 후보).
+색 규칙(승인됨): 파랑·주황·회색은 부격자 A·C·B 전용, 다른 계열은 검정·초록·자홍. 그림 1(a)는 모형 패널, 그림 6(c,d)의 단순 전단은 비교용 점선으로 남김.
 격자 b_eff와 δ = 0.07의 문턱(P ≈ 0)은 10절과 9-1절의 표 값을 스크립트에 적었다.
 
 ## 확인되지 않은 것
