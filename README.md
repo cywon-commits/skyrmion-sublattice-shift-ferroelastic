@@ -653,22 +653,22 @@ rot120에서는 첫 항이 0이고 둘째 항이 3(s_B − s_C)로, s_A에 수�
 - c3는 세 배열에서 같은 값(±15%)이다. rot120의 변위는 따로 있는 효과가 아니라 모든 배열에 공통인 격자 규모의 결합이 K점에서 드러난 것이다.
 - 남은 30%의 잔차는 무작위 배열에서 나오며, 둘째 이웃이나 s에 비선형인 항이 필요할 것이다.
 
-## 17. 논문 그림 2, 4 (`scripts/paper_figs_2_4.py`; `figures/paper_fig2_phase_diagram.png`, `figures/paper_fig4_effective_vs_lattice.png`)
+## 17. 논문 그림 (`scripts/paper_figures.py`, 스타일 `scripts/fig_style.py`)
 
-- 그림 2: d = 0.4, h = 0.25의 (δ, P) 그림. 연속 문턱(격자 Hessian), 1차 구간(δ = 0.075, 0.08의 에너지 교차)과 띠 끝 δ_e ≈ 0.21d, 줄무늬 불안정, 벌크 전이.
-- 그림 4: 연속체(맨 것과 이중항 보정 ΔP_hyb를 더한 것) 대 격자. (a) 문턱 P*(δ), (b) 문턱에서의 b_eff/b_eff(0), (c) 문턱에서의 φ1/δ.
-  보정한 연속체는 (a), (c)를 맞추고 (b)는 대체로 따라간다. 연속체 곡선: `python3 threshold_shift_check.py curve` → `data/onset_curves_continuum.csv`.
-- 격자 b_eff와 δ = 0.07의 문턱(P ≈ 0)은 10절과 9-1절의 표 값을 스크립트에 적었다.
+모든 그림을 최종 인쇄 폭(단일 단 3.375 in, 두 단 7.0 in)으로 만든다. 글자 7–8 pt, PDF(TrueType 글꼴 내장, 지도는 래스터) + PNG 미리보기. 캡션 초안: `manuscript/figure_captions.md`.
 
-그림 1 (`scripts/paper_fig1_textures.py`, `figures/paper_fig1_textures.png`): 실제로 이완한 스커미온의 구조.
-(a) 코어 근처의 스핀(부격자별 표지, S_z 색), (b)–(d) 부격자 방향자 n_A, n_B = −S_B, n_C와 각각의 스커미온 수(셋 다 −1, 부격자 자체의 삼각격자에서 입체각으로 셈),
-(e)–(g) 세 방향자의 n_z = 0 경계: 대칭(겹침), 어긋남(A와 C가 벌어지고 함께 타원이 됨), 거울선 밖(크기 차이), (h) A와 C가 어긋나는 곳 |n_A × n_C|의 고리 평균(크기 차이는 벽의 고리, 어긋남은 코어 전체).
-보조 그림 S1 (`figures/paper_figS1_modes_schematic.png`): 모드와 결합의 모식도.
+| 그림 | 명령 | 파일 | 재료 |
+|---|---|---|---|
+| 1 스커미온 구조와 겹침 | `python3 scripts/paper_figures.py 1` | `figures/paper_fig1_textures.pdf` | `dmi_states_mirror.npz`, `dmi_states_generic.npz` |
+| 2 (δ, P) 그림 | `... 2` | `paper_fig2_phase_diagram.pdf` | `generic_onset_summary.csv`, `generic_followup_stripout.csv`, `strip_edge_line.csv` |
+| 3 P*/d² 대 b | `... 3` | `paper_fig3_threshold_scaling.pdf` | `radial_mode*.csv`, `mirror_onset_hessian.csv` |
+| 4 연속체 대 격자 | `... 4` | `paper_fig4_effective_vs_lattice.pdf` | `onset_curves_continuum.csv`, `threshold_shift_check.csv` |
+| 5 한 스커미온의 문턱 | `... 5` | `paper_fig5_single_skyrmion_onset.pdf` | `dmi_states_mirror.npz`, `dmi_scan_mirror.csv`, `mirror_onset_finescan.csv` |
+| 6 강탄성 스커미온 격자 | `... 6` | `paper_fig6_ferroelastic_lattice.pdf` | `skx_box6_states.npz`, `skx_bisector_state.npz`, `skx_shear_fine_summary.csv`, `skx_bisector_final.csv` |
+| S1 모드 모식도 | `... S1` | `paper_figS1_modes_schematic.pdf` | — |
 
-그림 3, 5, 6 (`scripts/paper_figs_1_3_5_6.py`; `paper_fig3_threshold_scaling.png`, `paper_fig5_single_skyrmion_onset.png`, `paper_fig6_ferroelastic_lattice.png`):
-- 그림 3: P*/d² 대 b. 연속체(d → 0), BP 꼴, 유한 d 연속체, 격자 Hessian(d = 0.3은 상한). 격자 점은 자기장에 거의 무관하다(10절의 혼성).
-- 그림 5: 거울선의 한 스커미온. (a)–(d) 문턱을 지나며 이완한 구조(P = +0.10, 0, −0.04, −0.07; A, B, C의 n_z = 0 경계), (e) A–C 간격 s(P)와 √(P* − P), (f) 3차 항이 있는 Landau 지형(무차원 모식).
-- 그림 6(예전 그림 6, 7을 합침): (a) 단단한 6 × 6 격자의 rot120 실제 구조(P = −0.04), (b) 이등분선 방향으로 늘인 상자의 정렬 상태 실제 구조(`data/skx_bisector_state.npz`, `scripts/save_aligned_bisector_state.py`), (c) E*(P): 단순 전단과 이등분선 방향, (d) 최적 변형의 크기.
+승인 대기 미리보기: `--alt-colours 2 4 6` → `*_altcol.*`(부격자 색 이외의 계열을 검정·초록으로), `model` → `preview_fig1_model_panel.*`(그림 1의 모형 패널 후보).
+격자 b_eff와 δ = 0.07의 문턱(P ≈ 0)은 10절과 9-1절의 표 값을 스크립트에 적었다.
 
 ## 확인되지 않은 것
 
