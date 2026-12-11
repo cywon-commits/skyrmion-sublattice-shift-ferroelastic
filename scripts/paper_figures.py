@@ -1,7 +1,6 @@
 """All figures of the companion paper at their final printed size (style: fig_style.py).
     python3 scripts/paper_figures.py            # every figure
     python3 scripts/paper_figures.py 1 6        # chosen figures (1-6, S1)
-    python3 scripts/paper_figures.py --alt-colours 2 4 6   # preview of the alternative colour rule (files *_altcol)
 Run from the repository root. Inputs: data/ (see README section 17); outputs figures/paper_fig*.pdf and .png.
 Fig. 1 two columns: relaxed single skyrmion; sublattice directors; overlap of A, B, C in the symmetric, shifted and off-mirror skyrmion.
 Fig. 2 one column: (delta, P) diagram, d = 0.4, h = 0.25.     Fig. 3 one column: P*/d^2 versus b.
@@ -13,11 +12,10 @@ from fig_style import plt, COL1, COL2, BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREE
 from matplotlib.tri import Triangulation
 from matplotlib.patches import Ellipse, Circle
 
-ALT = '--alt-colours' in sys.argv
-# colour of two-member series that are not sublattices (field values, method pairs). Current rule reuses BLUE/ORANGE;
-# the alternative keeps BLUE/ORANGE/GREY for sublattices A/C/B only.
-S1, S2 = (INK, GREEN) if ALT else (BLUE, ORANGE)
-SUF = '_altcol' if ALT else ''
+# Colour rule (approved 2026-12-11): BLUE/ORANGE/GREY mean sublattices A/C/B only; other two-member series use INK and GREEN,
+# a third series MAGENTA; lattice data are INK markers.
+S1, S2, S3 = INK, GREEN, MAGENTA
+SUF = ''
 CMAP = 'RdBu_r'
 
 
@@ -62,42 +60,69 @@ def square(ax, r):
 
 
 # ---------------------------------------------------------------- Fig. 1
+def model_panel(ax):
+    """Three-coupling triangular lattice: sublattices, bond types, up-up-down background, mirror line through B (A <-> C)."""
+    from dmi_relax import a1, a2
+    pts = {}
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            p = i * a1 + j * a2
+            if np.hypot(*p) < 2.7: pts[(i, j)] = p
+    bond = {(0, 1): ('-', 'J_{AB}'), (1, 2): ('--', 'J_{BC}'), (2, 0): (':', 'J_{CA}')}
+    for (i, j), p in pts.items():
+        for di, dj in ((1, 0), (0, 1), (-1, 1)):
+            q = (i + di, j + dj)
+            if q not in pts: continue
+            s1_, s2_ = (i - j) % 3, (q[0] - q[1]) % 3; key = (s1_, s2_) if (s1_, s2_) in bond else (s2_, s1_)
+            ax.plot(*np.array([p, pts[q]]).T, bond[key][0], color=INK2, lw=0.7, zorder=1)
+    for (i, j), p in pts.items():
+        s_ = (i - j) % 3; col, mk = {0: (BLUE, 'o'), 1: (GREY, 's'), 2: (ORANGE, '^')}[s_]
+        ax.plot(*p, mk, color=col, ms=4.5, mec='white', mew=0.5, zorder=3)
+        ax.annotate('', p + [0, 0.3 * (-1 if s_ == 1 else 1)], p, arrowprops=dict(arrowstyle='->', lw=0.6, color=INK, shrinkA=0, shrinkB=0), zorder=4)
+    ax.plot([1, 1], [-2.7, 2.7], color=MAGENTA, lw=0.8, zorder=0); ax.text(1.1, -2.65, 'mirror', fontsize=6, color=MAGENTA)
+    for ls, t in bond.values(): ax.plot([], [], ls, color=INK2, lw=0.8, label=f'${t}$')
+    ax.legend(loc='upper center', ncol=3, fontsize=6, bbox_to_anchor=(0.5, 0.02), handlelength=1.3, columnspacing=0.5, handletextpad=0.3)
+    square(ax, 2.7)
+
+
 def fig1():
     from dmi_scan import common_point_fields
     Ms, Ss = load_single('data/dmi_states_mirror.npz', 0.45, (1., 1.)); Mx, Sx = load_single('data/dmi_states_mirror.npz', 0.535, (1., 1.))
     Mg, Sg = load_single('data/dmi_states_generic.npz', 0.332, (1., 0.7)); cs = centre(Ms, Ss, 1)
-    fig = plt.figure(figsize=(COL2, 3.75)); gs = fig.add_gridspec(2, 5, width_ratios=[1, 1, 1, 1, 0.06])
-    ax = fig.add_subplot(gs[0, 0]); dp = mmin(Ms.B, Ms.pos - cs); m = np.hypot(dp[..., 0], dp[..., 1]) < 4.6
+    fig = plt.figure(figsize=(COL2, 3.6)); top, bot = fig.subfigures(2, 1, height_ratios=[1, 1.05])
+    gs = top.add_gridspec(1, 6, width_ratios=[1, 1, 1, 1, 1, 0.06]); gb = bot.add_gridspec(1, 5, width_ratios=[1, 1, 1, 0.15, 1.7])
+    ax = top.add_subplot(gs[0, 0]); model_panel(ax); label(ax, 'a', 'model')
+    ax = top.add_subplot(gs[0, 1]); dp = mmin(Ms.B, Ms.pos - cs); m = np.hypot(dp[..., 0], dp[..., 1]) < 4.6
     for s, mk in ((0, 'o'), (1, 's'), (2, '^')):
         mm = m & (Ms.sub == s); P = dp[mm]; v = Ss[mm]
         ax.scatter(P[:, 0], P[:, 1], c=v[:, 2], cmap=CMAP, vmin=-1, vmax=1, marker=mk, s=26, edgecolors=INK2, linewidths=0.3, zorder=2)
         ax.quiver(P[:, 0], P[:, 1], v[:, 0], v[:, 1], color=INK, scale=1.5, scale_units='xy', width=0.009, headwidth=3.5, headlength=3.5, pivot='mid', zorder=3)
-    square(ax, 4.6); label(ax, 'a', 'spins: ○ A, □ B, △ C')
+    square(ax, 4.6); label(ax, 'b', 'spins')
     for k, s in enumerate((0, 1, 2)):
-        ax = fig.add_subplot(gs[0, k + 1]); n = Ms.directors(Ss); mm = (np.hypot(dp[..., 0], dp[..., 1]) < 12) & (Ms.sub == s); P = dp[mm]; v = n[mm]
+        ax = top.add_subplot(gs[0, k + 2]); n = Ms.directors(Ss); mm = (np.hypot(dp[..., 0], dp[..., 1]) < 12) & (Ms.sub == s); P = dp[mm]; v = n[mm]
         tc = ax.tripcolor(Triangulation(P[:, 0], P[:, 1]), v[:, 2], cmap=CMAP, vmin=-1, vmax=1, shading='gouraud', rasterized=True)
         sel = (np.hypot(P[:, 0], P[:, 1]) < 9) & (np.arange(len(P)) % 2 == 0)
         ax.quiver(P[sel, 0], P[sel, 1], v[sel, 0], v[sel, 1], color=INK, scale=0.75, scale_units='xy', width=0.008, headwidth=3.5, headlength=3.5, pivot='mid')
-        square(ax, 10.5); nm = 'ABC'[s]; label(ax, 'bcd'[k], f'$\\mathbf{{n}}_{nm}$' + (' $= -\\mathbf{S}_B$' if s == 1 else '') + f',  $Q_{nm} = {skyrmion_number(Ms, Ss, s):+.0f}$')
-    cb = fig.colorbar(tc, cax=fig.add_subplot(gs[0, 4]), ticks=[-1, 0, 1]); cb.set_label('$n_z$, $S_z$', labelpad=1); cb.ax.tick_params(length=2)
-    titles = ('symmetric', 'shifted: A, C apart', 'off mirror: sizes')
+        square(ax, 10.5); nm = 'ABC'[s]; label(ax, 'cde'[k], f'$\\mathbf{{n}}_{nm}$, $Q_{nm} = {skyrmion_number(Ms, Ss, s):+.0f}$')
+    cb = top.colorbar(tc, cax=top.add_subplot(gs[0, 5]), ticks=[-1, 0, 1]); cb.set_label('$n_z$, $S_z$', labelpad=1); cb.ax.tick_params(length=2)
+    titles = ('symmetric', 'shifted', 'off mirror')
     for k, (M, S) in enumerate(((Ms, Ss), (Mx, Sx), (Mg, Sg))):
-        ax = fig.add_subplot(gs[1, k]); c0, *_ = contours(ax, M, S)
+        ax = bot.add_subplot(gb[0, k]); c0, *_ = contours(ax, M, S)
         for s, col in ((0, BLUE), (2, ORANGE), (1, GREY)):
             cc = mmin(M.B, centre(M, S, s)[None] - c0)[0]; ax.plot(*cc, 'o' if s != 1 else 'x', color=col, ms=3.5, mec='white' if s != 1 else col, mew=0.6)
         if k == 1:
             cA = mmin(M.B, centre(M, S, 0)[None] - c0)[0]; cC = mmin(M.B, centre(M, S, 2)[None] - c0)[0]
             ax.annotate('', cA, cC, arrowprops=dict(arrowstyle='->', color=INK, lw=0.9, shrinkA=0, shrinkB=0)); ax.text(*(0.5 * (cA + cC) + [0.4, 0.6]), '$\\mathbf{s}$')
-        square(ax, 7.5); label(ax, 'efg'[k], titles[k])
-        if k == 0:
+        square(ax, 7.5); label(ax, 'fgh'[k], titles[k])
+        if k == 1:
             for col, ls, lab in ((BLUE, '-', 'A'), (ORANGE, '--', 'C'), (GREY, ':', 'B')): ax.plot([], [], ls, color=col, lw=1.2, label=f'$n_z = 0$ of {lab}')
-            ax.legend(loc='lower center', ncol=3, columnspacing=0.6, handlelength=1.4, fontsize=6.5, bbox_to_anchor=(0.5, -0.08))
-    ax = fig.add_subplot(gs[1, 3:])
-    for M, S, col, ls, lab in ((Ms, Ss, GREY, ':', '(e) symmetric'), (Mx, Sx, ORANGE, '--', '(f) shifted'), (Mg, Sg, BLUE, '-', '(g) off mirror')):
+            ax.legend(loc='upper center', ncol=3, columnspacing=0.8, handlelength=1.6, fontsize=6.5, bbox_to_anchor=(0.5, 0.0))
+    ax = bot.add_subplot(gb[0, 4])
+    for M, S, col, ls, lab in ((Ms, Ss, INK2, ':', '(f) symmetric'), (Mx, Sx, S3, '--', '(g) shifted'), (Mg, Sg, S2, '-', '(h) off mirror')):
         pB, nB, ab, cbv = common_point_fields(M, S); c0 = centre(M, S, 1); r = np.hypot(*mmin(M.B, pB - c0).T); kap = np.linalg.norm(np.cross(ab, cbv), axis=-1)
         e = np.arange(0, 16, 1.0); ax.plot(e + 0.5, [kap[(r >= a) & (r < a + 1)].mean() for a in e], ls, color=col, label=lab)
     ax.set_xlabel('distance from the core, $r$ ($a$)'); ax.set_ylabel('$\\langle|\\mathbf{n}_A \\times \\mathbf{n}_C|\\rangle_{\\rm ring}$')
-    ax.set_xlim(0, 16); ax.set_ylim(0, 0.95); ax.legend(loc='upper right', bbox_to_anchor=(1.0, 0.8)); label(ax, 'h', 'where A and C disagree')
+    ax.set_xlim(0, 16); ax.set_ylim(0, 0.95); ax.legend(loc='upper right', bbox_to_anchor=(1.0, 1.02)); label(ax, 'i', 'where A and C disagree')
     save(fig, 'paper_fig1_textures')
 
 
@@ -151,7 +176,7 @@ def fig4():
     cont = np.array(on[on.status == 'onset'][['delta', 'P_star']].values.tolist() + [[0.07, 0.0]])
     cc = pd.read_csv('data/onset_curves_continuum.csv').dropna(); ts = pd.read_csv('data/threshold_shift_check.csv')
     lat_b = np.array([[0, 4.2], [0.02, 4.2], [0.04, 4.7], [0.06, 2.8], [0.07, 0.65]]); lat_e = np.array([0, 0, 0, 0, 0.25])
-    fig, axs = plt.subplots(1, 3, figsize=(COL2, 2.2)); lab = {'continuum': ('bare continuum', S2, '--'), 'continuum + doublet offset': ('continuum + $\\Delta P_{\\rm hyb}$', S1, '-')}
+    fig, axs = plt.subplots(1, 3, figsize=(COL2, 2.2)); lab = {'continuum': ('bare continuum', S3, '--'), 'continuum + doublet offset': ('continuum + $\\Delta P_{\\rm hyb}$', S2, '-')}
     for m, g in cc.groupby('model'):
         l, c, ls = lab[m]; axs[0].plot(g.delta, g.P_star, ls, color=c, label=l); axs[1].plot(g.delta, g.beff / g.beff.iloc[0], ls, color=c, label=l)
     axs[0].plot(cont[:, 0], cont[:, 1], 'o', color=INK, **MK, label='lattice', zorder=3); axs[0].axhline(0, color=INK2, lw=0.5, ls=':')
@@ -254,37 +279,11 @@ def figS1():
     save(fig, 'paper_figS1_modes_schematic')
 
 
-if __name__ == '__main__' and 'model' in sys.argv:
-    pass
-elif __name__ == '__main__':
+if __name__ == '__main__':
     todo = [a for a in sys.argv[1:] if not a.startswith('--')] or ['1', '2', '3', '4', '5', '6', 'S1']
     for t in todo: globals()['fig' + t]()
 
 
-def figmodel_preview():
-    """Preview for the approval item 'model panel in Fig. 1': three-coupling triangular lattice, sublattices, uud background, mirror line."""
-    from dmi_relax import a1, a2
-    fig, ax = plt.subplots(figsize=(COL1 * 0.62, 2.0)); pts = {}
-    for i in range(-3, 4):
-        for j in range(-3, 4):
-            p = i * a1 + j * a2
-            if np.hypot(*p) < 3.1: pts[(i, j)] = p
-    bond = {(0, 1): ('-', 'J_{AB}'), (1, 2): ('--', 'J_{BC}'), (2, 0): (':', 'J_{CA}')}
-    for (i, j), p in pts.items():
-        for di, dj in ((1, 0), (0, 1), (-1, 1)):
-            q = (i + di, j + dj)
-            if q not in pts: continue
-            s1_, s2_ = (i - j) % 3, (q[0] - q[1]) % 3; key = (s1_, s2_) if (s1_, s2_) in bond else (s2_, s1_)
-            ax.plot(*np.array([p, pts[q]]).T, bond[key][0], color=INK2, lw=0.9, zorder=1)
-    for (i, j), p in pts.items():
-        s_ = (i - j) % 3; col, mk = {0: (BLUE, 'o'), 1: (GREY, 's'), 2: (ORANGE, '^')}[s_]
-        ax.plot(*p, mk, color=col, ms=6, mec='white', mew=0.6, zorder=3); ax.annotate('', p + [0, 0.32 * (-1 if s_ == 1 else 1)], p, arrowprops=dict(arrowstyle='->', lw=0.7, color=INK), zorder=4)
-    ax.plot([1, 1], [-3, 3], color=MAGENTA, lw=0.8, zorder=0); ax.text(1.08, -2.95, 'mirror through B\\n($J_{AB}=J_{BC}$: A ↔ C)', fontsize=6, color=MAGENTA)
-    for k, (ls, t) in enumerate(bond.values()): ax.plot([], [], ls, color=INK2, lw=0.9, label=f'${t}$')
-    ax.legend(loc='lower center', ncol=3, fontsize=6, bbox_to_anchor=(0.5, -0.2), handlelength=1.5, columnspacing=0.8)
-    square(ax, 3.1); label(ax, 'a', 'model: A ○, B □ (hub), C △')
-    save(fig, 'preview_fig1_model_panel')
 
 
-if __name__ == '__main__' and 'model' in sys.argv:
-    figmodel_preview()
+
