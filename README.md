@@ -31,6 +31,47 @@
 
 ## 결과 요약
 
+### 0. 기초 (skyrmion-z2-vortex-crossover 2–3절에서 복사, 2026-12-11)
+
+고전 바닥상태 (`scripts/ground_state_check.py`, `data/ground_state_check_output.txt`): 무작위 초기조건 최소화로 공면(SO(3))과 공선(S²) 두 상뿐이고 단위포 주기임을 확인했다. II절(모형)의 근거.
+
+### 2. 벌어짐 장의 2차 유효이론 (`scripts/canting_check.py`)
+
+```
+F1 = (3/4) J_CA (J_BC − J_AB) φ·(∇²n)_⊥
+F2 = (3/2)(J_AB + J_BC) P [1 − (∇n)²/4] |φ|²
+     + (3/4) T [ |Dφ|² + (φ·∂_i n)² − |φ|² (∇n)² ]
+```
+
+- F1의 원천 (∇²n)_⊥는 Belavin–Polyakov 스커미온에서 0. dice 거울선(J_AB = J_BC)에서는 계수도 0.
+- T 항은 시그마 모형의 Jacobi 연산자와 같고 등각 텍스처에서 Π†Π ≥ 0. 영모드는 정칙 접벡터장(Q = 1이면 복소 3개).
+- 따라서 순수 교환 모형에서 스커미온 내부는 벌크와 같은 점 P = 0에서 연화된다.
+
+격자 에너지와 대조: 균일·변조·나선 텍스처에서 6자리, 스커미온 위 정칙 모드의 2차 에너지는 자연 척도의 10⁻³ 이하
+(`data/canting_check_output.txt`).
+
+### 3. P < 0, R ≪ ξ: ℤ₂ 소용돌이 쌍 (`scripts/quartic_check.py`, `figures/fig7`)
+
+```
+E_cond = (3/2) P²/T            (닫힌 삼각형 조건에서 정확)
+r = (3/2)(J_AB + J_BC) P,  u = (3/4)(J_AB + J_BC)² T
+φ0² = 2|P| / [(J_AB + J_BC) T],  ξ² = T / [2 (J_AB + J_BC) |P|]
+```
+
+φ = c₂ (w − w₁)(w − w₂), |c₂| = φ0/2R, w₂ = −w₁, t = |w₁|²/R² 일 때
+
+```
+ΔE = E_cond (R²/A_cell) (π/3) (t⁴ − 2t² + 7)   →  최소 t = 1
+ΔE_min = (2π/√3) (P²/T) R²
+```
+
+- 두 영점(= 세 부격자가 공선인 점 = ℤ₂ 소용돌이)은 n_z = 0 고리 위 정반대 두 점.
+- 부격자별로는 서로 어긋난 스커미온 셋. A–C 중심 간격 R/(2ξ).
+- 격자 대조(P = −2×10⁻⁴, R = 6, 9, 12): 15개 점이 1–5% 이내, 최소 위치 t = 0.88, 0.93, 0.94
+  (`data/quartic_check_output.txt`).
+- 주의: 유한 원판에서 T 항이 남기는 잔여분이 신호와 비슷한 크기라, P = 0에서 따로 계산해 뺐다
+  (`scripts/finite_size_diagnostic.py`, `data/finite_size_diagnostic_output.txt`).
+
 ### 4. DMI로 안정화한 스커미온의 고전 완화 (`scripts/dmi_relax.py`, `scripts/dmi_scan.py`, `figures/fig8`)
 
 모형: `E = Σ [J_ij S_i·S_j + D_ij·(S_i × S_j)] − h Σ S_i^z`, `D_ij = d J_ij ẑ × δ_ij`, d = 0.4, h = 0.25, S = 1, L = 72 (주기 경계).
