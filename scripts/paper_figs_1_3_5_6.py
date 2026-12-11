@@ -78,7 +78,7 @@ fig.savefig('figures/paper_fig5_single_skyrmion_onset.png', dpi=200)
 
 # ---------------- Fig. 6 ----------------
 cz = pd.read_csv('data/skx_box6_centres.csv'); cz = cz[(cz.seed == 'rot120') & (np.isclose(cz.P, -0.04))]
-s1 = pd.read_csv('data/skx_shear_fine_summary.csv'); o25 = pd.read_csv('data/skx_strain_orientation_summary.csv'); o35 = pd.read_csv('data/skx_strain_orientation_summary_h035.csv')
+s1 = pd.read_csv('data/skx_shear_fine_summary.csv'); bf = pd.read_csv('data/skx_bisector_final.csv')
 fig = plt.figure(figsize=(12, 7.2), constrained_layout=True); gs = fig.add_gridspec(2, 2)
 ax = fig.add_subplot(gs[0, 0]); b1 = np.array([18, 0.]); b2 = np.array([9, 18 * np.sqrt(3) / 2])
 for _, q in cz.iterrows():
@@ -95,8 +95,7 @@ ax.set_aspect('equal'); ax.axis('off'); ax.set_title('(b) aligned shifts along a
 ax = fig.add_subplot(gs[1, 0])
 for h, c in ((0.25, BLUE), (0.35, ORANGE)):
     g = s1[s1.h == h]; ax.plot(g.P, g.E_star * 1e4, 'o--', color=c, lw=1.5, mfc='white', mew=1.5, ms=6, label=f'$h = {h}$, simple shear')
-    o = o25 if h == 0.25 else o35; key = 'phase180_Estar' if h == 0.25 else 'E_star_bisector'
-    o = o[o.P >= -0.06]; ax.plot(o.P, o[key] * 1e4, 'o-', color=c, lw=2, **MK, label=f'$h = {h}$, bisector strain')
+    o = bf[(bf.h == h) & (bf.P >= -0.06)].sort_values('P'); ax.plot(o.P, o.E_star_fixedC * 1e4, 'o-', color=c, lw=2, **MK, label=f'$h = {h}$, bisector strain')
 ax.axhline(0, color=INK2, lw=0.6); ax.axhspan(-1, 1, color='#efefef', zorder=0); ax.text(0.019, 1.4, 'resolution', fontsize=8, color=INK2)
 for Ps, c in ((0.03, BLUE), (0.04, ORANGE)): ax.axvline(Ps, color=c, lw=0.8, ls=':')
 ax.set_xlim(0.045, -0.065); ax.set_ylim(-60, 8); ax.set_xlabel('$P$'); ax.set_ylabel('$E^*$  ($10^{-4}$ per skyrmion)'); ax.legend(fontsize=8, loc='lower left')
@@ -104,9 +103,6 @@ ax.set_title('(c) aligned + strained minus rigid lattice; dotted: onset of the s
 ax = fig.add_subplot(gs[1, 1])
 for h, c in ((0.25, BLUE), (0.35, ORANGE)):
     g = s1[(s1.h == h) & (s1.E_star < 0)]; ax.plot(g.P, g.gamma_opt, 'o--', color=c, lw=1.5, mfc='white', mew=1.5, ms=6, label=f'$h = {h}$, simple shear $\\gamma^*$')
-    o = o25 if h == 0.25 else o35; sig = o['phase180_sigma'] if h == 0.25 else o['sigma_bisector']
-    Cc = s1[s1.h == h].set_index(s1[s1.h == h].P.round(3)).C.reindex(o.P.round(3)).values
-    est = (o['phase180_Estar'] if h == 0.25 else o['E_star_bisector']) < 0
-    ax.plot(o.P[est], (sig / Cc)[est], 'o-', color=c, lw=2, **MK, label=f'$h = {h}$, bisector $|\\varepsilon^*|$')
+    o = bf[(bf.h == h) & (bf.E_star_fixedC < 0)].sort_values('P'); ax.plot(o.P, o.eps_fixedC, 'o-', color=c, lw=2, **MK, label=f'$h = {h}$, bisector $|\\varepsilon^*|$')
 ax.set_xlim(0.045, -0.085); ax.set_xlabel('$P$'); ax.set_ylabel('optimal strain'); ax.legend(fontsize=8); ax.set_title('(d) size of the spontaneous strain', loc='left', fontsize=9.5)
 fig.savefig('figures/paper_fig6_ferroelastic_lattice.png', dpi=200)
