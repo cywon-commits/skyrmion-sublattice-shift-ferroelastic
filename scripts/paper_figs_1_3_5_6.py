@@ -1,7 +1,8 @@
 """Companion paper, figures 1, 3, 5 and 6 (6 = former figures 6 and 7 merged). Run from the repository root.
 Fig. 1: schematic of the modes of one skyrmion and of the skyrmion lattice, with their irreducible representations and the couplings.
 Fig. 3: P*/d^2 versus b = h/d^2: continuum radial eigenproblem (d -> 0), Belavin-Polyakov profile, self-consistent continuum and lattice Hessian.
-Fig. 5: single skyrmion on the mirror line (d = 0.4, h = 0.25): A-C separation versus P, and the Landau landscape with the cubic term.
+Fig. 5: single skyrmion on the mirror line (d = 0.4, h = 0.25): (a)-(d) relaxed textures across the onset (n_z = 0 contours of A, B, C),
+        (e) A-C separation versus P, (f) the Landau landscape with the cubic term.
 Fig. 6: skyrmion lattice: (a) rot120 shifts and K-point displacements (6 x 6 box, P = -0.04), (b) aligned + bisector strain,
         (c) E* = E(aligned + optimal E2 strain) - E(rigid lattice) versus P for simple shear and bisector strain, (d) optimal strain.
 Inputs: data/radial_mode*.csv, mirror_onset_hessian.csv, dmi_scan_mirror.csv, mirror_onset_finescan.csv, landau_coupling_summary.csv,
@@ -9,6 +10,8 @@ Inputs: data/radial_mode*.csv, mirror_onset_hessian.csv, dmi_scan_mirror.csv, mi
 import numpy as np, pandas as pd, matplotlib, matplotlib.ticker
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, Circle, FancyArrowPatch
+from matplotlib.tri import Triangulation
+import sys; sys.path.insert(0, 'scripts')
 
 BLUE, ORANGE, AQUA, GREY, INK, INK2 = '#257de0', '#f47230', '#00b894', '#8c8c8c', '#191919', '#666666'
 plt.rcParams.update({'font.size': 10, 'axes.edgecolor': INK2, 'axes.labelcolor': INK, 'xtick.color': INK2, 'ytick.color': INK2,
@@ -33,7 +36,7 @@ for ax, t in zip(axs, titles):
 axs[0].text(0, -1.55, 'A (solid), C (dashed)\nB: hub, opposite', ha='center', fontsize=8, color=INK2)
 fig.text(0.5, 0.02, 'couplings allowed by $C_{6v}$:   $-c_3\\,\\mathrm{Re}\\,\\psi^3$ (with $\\psi\\psi q$),   $\\lambda\\,\\mathrm{Re}(\\psi^*\\varepsilon)$,   '
          '$g\\,\\delta\\,\\phi_{A_1}$ and $w\\,\\phi_{A_1}^2|\\psi|^2$', ha='center', fontsize=10, color=INK)
-fig.savefig('figures/paper_fig1_modes_schematic.png', dpi=200)
+fig.savefig('figures/paper_figS1_modes_schematic.png', dpi=200)
 
 # ---------------- Fig. 3 ----------------
 r = pd.read_csv('data/radial_mode.csv', skiprows=1); bp = pd.read_csv('data/radial_mode_bp.csv', skiprows=1)
@@ -56,42 +59,79 @@ fig.savefig('figures/paper_fig3_threshold_scaling.png', dpi=200)
 ms = pd.read_csv('data/dmi_scan_mirror.csv', comment='#'); ms = ms[ms.J_CA <= 0.535]
 fs = pd.read_csv('data/mirror_onset_finescan.csv', skiprows=1)
 lc = pd.read_csv('data/landau_coupling_summary.csv').iloc[0]
-fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.0), constrained_layout=True, gridspec_kw=dict(width_ratios=[1.3, 1]))
+from dmi_relax import Model as _Model
+fig = plt.figure(figsize=(11, 7.0), constrained_layout=True); g5 = fig.add_gridspec(2, 4, height_ratios=[1, 1.35])
+zm = np.load('data/dmi_states_mirror.npz')
+for k, jca in enumerate((0.45, 0.50, 0.52, 0.535)):
+    ax = fig.add_subplot(g5[0, k]); i = int(np.argmin(abs(zm['J_CA'] - jca))); M = _Model(72, (1., 1., jca), 0.4, 0.25); n = M.directors(zm['spins'][i])
+    mB = M.sub == 1; w = np.clip(1 - n[mB][:, 2], 0, None) ** 2; c0 = M.pos[mB][np.argmax(w)]
+    dp = M.pos - c0; fr = dp @ np.linalg.inv(M.B); fr -= np.round(fr); dp = fr @ M.B; near = np.hypot(dp[..., 0], dp[..., 1]) < 10
+    mA = near & (M.sub == 0); ax.tripcolor(Triangulation(dp[mA][:, 0], dp[mA][:, 1]), n[mA][:, 2], cmap='RdBu_r', vmin=-1, vmax=1, shading='gouraud', rasterized=True)
+    for s_, col, ls in ((0, BLUE, '-'), (2, ORANGE, '--'), (1, GREY, ':')):
+        mm = near & (M.sub == s_); ax.tricontour(Triangulation(dp[mm][:, 0], dp[mm][:, 1]), n[mm][:, 2], levels=[0], colors=[col], linestyles=[ls], linewidths=1.8)
+    ax.set_xlim(-8, 8); ax.set_ylim(-8, 8); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(f'({"abcd"[k]}) $P = {1 - 2 * jca:+.2f}$' + ('   colour $n_z$ of A;\n$n_z = 0$: A —, C - -, B ···' if k == 0 else ''), loc='left', fontsize=9.5)
+axs = [fig.add_subplot(g5[1, :2]), fig.add_subplot(g5[1, 2:])]
 ax = axs[0]
 ax.plot(1 - 2 * ms.J_CA, ms.sep_AC, 'o', color=INK, **MK, label='lattice relaxation (scan)')
 for dirn, c, m in (('up', BLUE, 's'), ('down', ORANGE, 'D')):
     g = fs[fs.direction == dirn]; ax.plot(1 - 2 * g.J_CA, g.sep_AC, m, color=c, **MK, label=f'fine scan, $J_{{CA}}$ {"up" if dirn == "up" else "down"}')
-Pst = 1 - 2 * 0.483677; Pf = np.linspace(-0.07, Pst, 200)
+Pst = 1 - 2 * 0.483677; Pf = np.linspace(-0.012, Pst, 200)
 g = fs[(1 - 2 * fs.J_CA) < Pst - 0.002]; A = np.sum(g.sep_AC * np.sqrt(Pst - (1 - 2 * g.J_CA))) / np.sum(Pst - (1 - 2 * g.J_CA))
 ax.plot(Pf, A * np.sqrt(Pst - Pf), color=GREY, lw=1.5, ls='--', label='$s \\propto \\sqrt{P^* - P}$')
 ax.axvline(Pst, color=INK2, lw=0.8, ls=':'); ax.text(Pst + 0.004, 1.0, '$P^*$', color=INK2)
-ax.set_xlabel('$P$'); ax.set_ylabel('A–C core separation $s$'); ax.invert_xaxis(); ax.legend(fontsize=8); ax.set_title('(a)', loc='left', fontsize=10)
+ax.set_xlabel('$P$'); ax.set_ylabel('A–C core separation $s$'); ax.invert_xaxis(); ax.legend(fontsize=8); ax.set_title('(e) A–C core separation', loc='left', fontsize=10)
 ax = axs[1]
-lam, c3, b = -0.004, lc.c3, 4 * lc.beff_over_4
-x = np.linspace(-1.1, 1.1, 301); X, Y = np.meshgrid(x, x); Aa = np.hypot(X, Y); ph = np.arctan2(Y, X)
-E = lam / 2 * Aa ** 2 - c3 * Aa ** 3 * np.cos(3 * ph) * 8 + b / 4 * Aa ** 4
-cs = ax.contourf(X, Y, E, levels=24, cmap='Blues_r'); ax.contour(X, Y, E, levels=24, colors='white', linewidths=0.3)
-ax.set_aspect('equal'); ax.set_xlabel('Re $\\psi$'); ax.set_ylabel('Im $\\psi$'); ax.set_title('(b) $\\frac{a}{2}|\\psi|^2 - c_3\\,\\mathrm{Re}\\,\\psi^3 + \\frac{b}{4}|\\psi|^4$, $a < 0$ (cubic term enlarged)', loc='left', fontsize=9)
+c3d = 0.15                                                        # dimensionless: a = -1, b = 1, c3 = 0.15 (schematic)
+x = np.linspace(-1.6, 1.6, 401); X, Y = np.meshgrid(x, x); Aa = np.hypot(X, Y); ph = np.arctan2(Y, X)
+E = -Aa ** 2 / 2 - c3d * Aa ** 3 * np.cos(3 * ph) + Aa ** 4 / 4
+ax.contourf(X, Y, E, levels=np.linspace(E.min(), 1.0, 22), cmap='Blues_r', extend='max'); ax.contour(X, Y, E, levels=np.linspace(E.min(), 1.0, 22), colors='white', linewidths=0.3)
+Am = (3 * c3d + np.sqrt(9 * c3d ** 2 + 4)) / 2; As = (-3 * c3d + np.sqrt(9 * c3d ** 2 + 4)) / 2
 for k in range(3):
-    ang = 2 * np.pi * k / 3; ax.plot(0.75 * np.cos(ang), 0.75 * np.sin(ang), 'o', color=ORANGE, **MK)
+    ang = 2 * np.pi * k / 3; ax.plot(Am * np.cos(ang), Am * np.sin(ang), 'o', color=ORANGE, **MK)
+    ax.plot(As * np.cos(ang + np.pi / 3), As * np.sin(ang + np.pi / 3), 'x', color=INK, ms=7, mew=1.5)
+ax.plot(0, 0, '+', color=INK, ms=9, mew=1.5)
+ax.set_aspect('equal'); ax.set_xlabel('Re $\\psi/\\psi_0$'); ax.set_ylabel('Im $\\psi/\\psi_0$')
+ax.set_title('(f) Landau landscape below the onset (schematic):\n$-\\frac{1}{2}|\\psi|^2 - c_3\\,\\mathrm{Re}\\,\\psi^3 + \\frac{1}{4}|\\psi|^4$; ● minima along bonds, × saddles', loc='left', fontsize=9.5)
 fig.savefig('figures/paper_fig5_single_skyrmion_onset.png', dpi=200)
 
 # ---------------- Fig. 6 ----------------
 cz = pd.read_csv('data/skx_box6_centres.csv'); cz = cz[(cz.seed == 'rot120') & (np.isclose(cz.P, -0.04))]
 s1 = pd.read_csv('data/skx_shear_fine_summary.csv'); bf = pd.read_csv('data/skx_bisector_final.csv')
 fig = plt.figure(figsize=(12, 7.2), constrained_layout=True); gs = fig.add_gridspec(2, 2)
-ax = fig.add_subplot(gs[0, 0]); b1 = np.array([18, 0.]); b2 = np.array([9, 18 * np.sqrt(3) / 2])
-for _, q in cz.iterrows():
-    p0 = q.i * b1 + q.j * b2; u = 10 * np.array([q.ux, q.uy]); s = 6 * np.array([q.sx, q.sy])
-    ax.plot(*p0, 'o', color=GREY, ms=5); ax.plot(*(p0 + u), 'o', color=INK, ms=6); ax.plot(*np.array([p0, p0 + u]).T, '-', color=GREY, lw=1)
-    ax.annotate('', p0 + u + s, p0 + u, arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2))
-ax.set_aspect('equal'); ax.axis('off'); ax.set_title('(a) rigid lattice: rot120 shifts (orange, ×6) and K-point displacements (grey → black, ×10)', loc='left', fontsize=9.5)
-ax = fig.add_subplot(gs[0, 1]); eps = 0.12; F = np.array([[1 - eps / 2, 0], [0, 1 + eps / 2]])
-for i in range(6):
-    for j in range(6):
-        p0 = i * b1 + j * b2; p = F @ p0; ax.plot(*p0, 'o', color=GREY, ms=3); ax.plot(*p, 'o', color=INK, ms=7)
-        ax.annotate('', p + np.array([-5.5, 0]), p, arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2))
-ax.set_aspect('equal'); ax.axis('off'); ax.set_title('(b) aligned shifts along a bond, lattice stretched along the bisector ($\\varepsilon$ = 0.12)', loc='left', fontsize=9.5)
+from matplotlib.tri import Triangulation
+import sys; sys.path.insert(0, 'scripts')
+from skx_lattice import RectModel
+
+
+def texture_panel(ax, pos, sub, S, Bbox, cen0, tiles, title):
+    """n_z of the A director (colour), n_z = 0 of A (blue) and C (orange, dashed), shift arrows C -> A (x4) per skyrmion."""
+    n = S * np.array([1., -1., 1.])[sub][..., None]; P0, N0, SB = pos.reshape(-1, 2), n.reshape(-1, 3), sub.ravel()
+    P = np.concatenate([P0 + i * Bbox[0] + j * Bbox[1] for i in range(tiles) for j in range(tiles)]); N = np.tile(N0, (tiles * tiles, 1)); SBt = np.tile(SB, tiles * tiles)
+    for s_, col, ls in ((0, BLUE, '-'), (2, ORANGE, '--')):
+        m = SBt == s_; tri = Triangulation(P[m, 0], P[m, 1])
+        if s_ == 0: ax.tripcolor(tri, N[m, 2], cmap='RdBu_r', vmin=-1, vmax=1, shading='gouraud', rasterized=True)
+        ax.tricontour(tri, N[m, 2], levels=[0], colors=[col], linestyles=[ls], linewidths=1.2)
+    Binv = np.linalg.inv(Bbox)
+    for c in cen0:
+        for i in range(tiles):
+            for j in range(tiles):
+                cc = c + i * Bbox[0] + j * Bbox[1]; cs = {}
+                for s_ in (0, 2):
+                    m = SB == s_; dp = P0[m] - cc; fr = dp @ Binv; fr -= np.round(fr); dp = fr @ Bbox; r = np.hypot(*dp.T); w = np.clip(1 - N0[m, 2], 0, None) ** 2 * (r < 8)
+                    cs[s_] = cc + (w[:, None] * dp).sum(0) / w.sum()
+                mid, sv = 0.5 * (cs[0] + cs[2]), cs[0] - cs[2]; ax.annotate('', mid + 2 * sv, mid - 2 * sv, arrowprops=dict(arrowstyle='->', color=INK, lw=1.4))
+    ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(title, loc='left', fontsize=9.5)
+    for sp in ax.spines.values(): sp.set_visible(False)
+
+
+z6 = np.load('data/skx_box6_states.npz'); RM = RectModel(108, 108, (1., 1., 0.52), 0.4, 0.25)
+c6 = [(i + 0.5) / 6 * RM.B[0] + (j + 0.5) / 6 * RM.B[1] for i in range(6) for j in range(6)]
+ax = fig.add_subplot(gs[0, 0]); texture_panel(ax, RM.pos, RM.sub, z6['rot120_P-0.040'], RM.B, c6, 1,
+    '(a) rigid lattice, $P = -0.04$: rot120 (colour $n_z$ of A; contours $n_z = 0$ of A —, C - -;\n     arrows: A–C shift, ×4); $\\langle\\psi\\rangle = 0$, the lattice stays hexagonal')
+zb = np.load('data/skx_bisector_state.npz'); Bb = zb['B']; cb3 = [(i + 0.5) / 3 * Bb[0] + (j + 0.5) / 3 * Bb[1] for i in range(3) for j in range(3)]
+ax = fig.add_subplot(gs[0, 1]); texture_panel(ax, zb['pos'], zb['sub'], zb['S'], Bb, cb3, 2,
+    '(b) the same $P$, box stretched along the bisector ($|\\varepsilon| = 0.111$):\n     all shifts along one bond, $\\langle\\psi\\rangle \\neq 0$')
 ax = fig.add_subplot(gs[1, 0])
 for h, c in ((0.25, BLUE), (0.35, ORANGE)):
     g = s1[s1.h == h]; ax.plot(g.P, g.E_star * 1e4, 'o--', color=c, lw=1.5, mfc='white', mew=1.5, ms=6, label=f'$h = {h}$, simple shear')
