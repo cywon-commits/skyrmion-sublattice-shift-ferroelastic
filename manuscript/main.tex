@@ -1,0 +1,731 @@
+% Draft v1, 2026-12-17.  Target format: Physical Review B regular article (REVTeX 4.2).
+% If revtex4-2.cls is not installed the file falls back to a plain two-column PREVIEW layout.
+% The preview is not the submission format (review guide R7/R8).
+\newif\ifpreview
+\IfFileExists{revtex4-2.cls}{\previewfalse}{\previewtrue}
+\ifpreview
+  \documentclass[twocolumn,10pt]{article}
+  \usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+  \usepackage{environ}
+  \makeatletter
+  \newcommand{\affiliation}[1]{\gdef\@affil{#1}}
+  \newcommand{\email}[1]{}
+  \RenewEnviron{abstract}{\global\let\absbody\BODY}
+  \renewcommand{\maketitle}{\twocolumn[\begin{center}{\Large\bfseries\@title\par}\vskip 1.5ex
+    {\large\@author\par}\vskip 0.5ex{\small\itshape\@affil\par}\vskip 0.5ex{\small\@date\par}\vskip 1.5ex
+    \parbox{0.86\textwidth}{\small\absbody}\end{center}\vskip 3ex]}
+  \makeatother
+  \newenvironment{ruledtabular}{\begin{center}}{\end{center}}
+  \newcommand{\colrule}{\hline}
+  \newcommand{\acknowledgments}{\section*{Acknowledgments}}
+  \newcommand{\draftbibstyle}{unsrt}
+\else
+  \documentclass[aps,prb,twocolumn,superscriptaddress,floatfix,longbibliography]{revtex4-2}
+  \newcommand{\draftbibstyle}{apsrev4-2}
+\fi
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\graphicspath{{../figures/}}
+
+\newcommand{\Pst}{P^{*}}
+\newcommand{\bn}{\bm{n}}
+\newcommand{\bphi}{\bm{\phi}}
+\newcommand{\JAB}{J_{AB}}
+\newcommand{\JBC}{J_{BC}}
+\newcommand{\JCA}{J_{CA}}
+\newcommand{\re}{\operatorname{Re}}
+
+\begin{document}
+
+\title{Sublattice shift inside a three-sublattice skyrmion: a precursor of noncollinear order and a ferroelastic skyrmion lattice}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{Draft v1, December 17, 2026}
+
+\begin{abstract}
+A skyrmion of a collinear three-sublattice antiferromagnet is a superposition of three sublattice skyrmions.
+We ask what happens to this composite object when the host approaches a transition to noncollinear order.
+For the triangular-lattice Heisenberg model with three bond couplings, interfacial Dzyaloshinskii--Moriya interaction $d$ and a field $h$,
+we find that the relative displacement of two sublattice skyrmions softens before the bulk does, at a distance $\Pst\simeq 0.2\,d^{2}$ from the zero-field boundary and with a weak dependence on $h$.
+On the mirror line of the model the displacement, the elliptic deformation of the skyrmion and the shear of a skyrmion lattice all belong to the irreducible representation $E_2$ of $C_{6v}$.
+Three symmetry-allowed couplings then organize the results:
+a bilinear mixing that raises the threshold, a cubic invariant that locks the displacement to three bond directions, and a linear coupling to lattice strain.
+Away from the mirror line the instability survives in a strip of half-width $\simeq 0.2\,d$ that ends in a fold with a first-order segment, which a reduced continuum theory describes in closed form.
+In a skyrmion lattice the linear coupling makes the state with aligned displacements ferroelastic:
+in numerical minimizations the lattice stretches spontaneously by up to $10\%$ perpendicular to the common displacement, starting together with the displacement or after a narrow, nearly degenerate interval, depending on the field.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Magnetic skyrmions are usually treated as rigid particles with a position and, at most, a radius and a helicity~\cite{Bogdanov1989,Bogdanov1994,Muhlbauer2009,Nagaosa2013}.
+In antiferromagnets the particle is composite.
+A skyrmion of a two-sublattice antiferromagnet consists of two sublattice skyrmions of opposite polarity~\cite{Barker2016,Zhang2016},
+and the skyrmion crystals of triangular-lattice antiferromagnets consist of three interpenetrating sublattice crystals~\cite{Okubo2012,Rosales2015,Osorio2017,Mohylna2022,Hayami2024}.
+The relative coordinates of the parts are additional degrees of freedom.
+They have been studied as driven coordinates, for instance in the motion of antiferromagnetic skyrmions under sublattice-selective forces~\cite{Lau2025},
+and as variational parameters of the three-sublattice crystal at the isotropic point~\cite{Osorio2017}.
+
+The question of this paper is whether such an internal coordinate can become soft in equilibrium, and what follows if it does.
+A natural place to look is a collinear magnet close to a transition into a noncollinear state.
+There the order-parameter space changes from the sphere $S^2$ to the rotation group SO(3), and the sublattice moments, which are locked together in the collinear phase, come apart.
+We show that inside a skyrmion they come apart earlier than in the bulk, and that they do so by a relative shift of two sublattice skyrmions.
+
+We use the simplest model that has a collinear--noncollinear transition tunable by one parameter and a mirror symmetry between two sublattices:
+the triangular-lattice Heisenberg antiferromagnet with three different couplings on the three bond classes, $\JAB$, $\JBC$ and $\JCA$~\cite{WonStuffed}.
+Interfacial Dzyaloshinskii--Moriya interaction (DMI) and a perpendicular field stabilize skyrmions in the collinear up-up-down state.
+The results are the following.
+
+(i) \emph{Symmetry.} On the mirror line $\JAB=\JBC$ the point group of a skyrmion centered on the third sublattice is $C_{6v}$, and the sixfold rotation exchanges the two equivalent sublattices.
+The relative shift therefore transforms as $E_2$, like a quadrupole, and not as a vector.
+It shares this representation with the elliptic deformation of the skyrmion and with the shear strain of a skyrmion lattice (Sec.~\ref{sec:model}).
+
+(ii) \emph{Precursor.} The shift mode of a single skyrmion softens at $\Pst>0$, inside the collinear phase.
+A radial eigenvalue problem derived from the lattice Hessian gives $\Pst=d^{2}F(h/d^{2})/3$ with a slowly varying function $F$,
+and the remaining difference from the lattice is a level repulsion with the elliptic mode (Sec.~\ref{sec:threshold}).
+
+(iii) \emph{Strip.} Away from the mirror line a canting field is induced linearly in the asymmetry $\delta$ and gives the shift doublet a mass.
+The instability is confined to $|\delta|\lesssim 0.2\,d$; the threshold line ends in a fold, for which we give a closed form, and its last segment is first order (Secs.~\ref{sec:strip} and \ref{sec:order}).
+
+(iv) \emph{Ferroelastic lattice.} In a skyrmion lattice the shift couples linearly to the $E_2$ strain.
+A rigid hexagonal lattice staggers the shift directions so that their average vanishes;
+a deformable lattice aligns them and stretches (Sec.~\ref{sec:lattice}).
+
+To our knowledge neither a softening of the relative sublattice position of a skyrmion in equilibrium nor a spontaneous strain of a skyrmion lattice driven by it has been reported.
+The closest result is that of Osorio \emph{et al.}~\cite{Osorio2019}, who found that an anisotropic DMI deforms the three-sublattice skyrmion crystal and separates its sublattice cores.
+In our language this is the response to an external field conjugate to the same $E_2$ order parameter (Sec.~\ref{sec:discussion}).
+Lattice distortions of skyrmion crystals caused by crystalline anisotropy~\cite{Wan2018,HuWang2016} or accompanying a structural distortion of the host~\cite{Gen2023} have a different origin.
+
+The paper is restricted to classical spins at zero temperature and to static states.
+Each numerical value quoted below is used to show a dependence on $d$, $h$, $\delta$ or $P$, and the text states which of them have been checked over a range and which at one point.
+
+%======================================================================
+\section{Model and symmetry}
+\label{sec:model}
+
+\subsection{Model}
+
+Classical unit spins $\bm{S}_i$ occupy a triangular lattice with lattice constant $a=1$, divided into three sublattices $A$, $B$ and $C$ [Fig.~\ref{fig:textures}(a)].
+Every nearest-neighbor bond connects two different sublattices and carries the coupling of its class:
+\begin{align}
+E&=\sum_{\langle ij\rangle}\left[J_{ij}\,\bm{S}_i\!\cdot\!\bm{S}_j+\bm{D}_{ij}\!\cdot\!(\bm{S}_i\times\bm{S}_j)\right]-h\sum_i S_i^{z},\notag\\
+\bm{D}_{ij}&=d\,J_{ij}\,\hat{\bm z}\times\hat{\bm r}_{ij},
+\label{eq:model}
+\end{align}
+with $J_{ij}\in\{\JAB,\JBC,\JCA\}>0$ and $\hat{\bm r}_{ij}$ the unit vector from $i$ to $j$.
+Two combinations of the couplings are used throughout,
+\begin{equation}
+P=\JAB\JBC-\JCA(\JAB+\JBC),\qquad \delta=\frac{\JAB-\JBC}{\JAB+\JBC}.
+\label{eq:Pdelta}
+\end{equation}
+Energies are measured in units of $(\JAB+\JBC)/2=1$, so that $\JAB=1+\delta$, $\JBC=1-\delta$ and $P=1-\delta^{2}-2\JCA$.
+
+For $d=h=0$ the classical ground state is the collinear state with $B$ antiparallel to $A$ and $C$ when $P>0$, and a coplanar noncollinear state when $P<0$~\cite{WonStuffed}.
+The boundary $P=0$ is the triangle inequality for the lengths $1/J$.
+Sublattice $B$, which carries the two strong couplings, is the hub.
+We describe the collinear state by the sublattice directors $\bn_A=\bm S_A$, $\bn_B=-\bm S_B$ and $\bn_C=\bm S_C$, which coincide in the uniform state, $\bn_A=\bn_B=\bn_C\equiv\bn$.
+In a field the up-up-down state $\bn=\hat{\bm z}$ remains the ground state down to $P_b<0$; on the mirror line the optical gap at the zone center is $3P+h$, so that $P_b=-h/3$.
+
+For $P>P_b$, DMI and field stabilize N\'eel skyrmions of $\bn$.
+Each sublattice director carries the skyrmion number $Q=-1$ [Figs.~\ref{fig:textures}(c)--\ref{fig:textures}(e)]: the skyrmion is three sublattice skyrmions on top of each other.
+We denote by $\bm R_s$ the core position of the sublattice skyrmion $s$ and define the complex \emph{shift}
+\begin{equation}
+\psi=(X_A-X_C)+i\,(Y_A-Y_C)=s\,e^{i\alpha}.
+\label{eq:psi}
+\end{equation}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{paper_fig1_textures.pdf}
+\caption{A skyrmion of the three-sublattice collinear state is three overlapping sublattice skyrmions, and its internal modes are the relative position and the relative size of the $A$ and $C$ parts.
+(a) Model: triangular lattice with sublattices $A$ (circles), $B$ (squares, the hub) and $C$ (triangles), the couplings $\JAB$, $\JBC$, $\JCA$, the up-up-down background (arrows) and the mirror line through $B$ that exchanges $A$ and $C$ when $\JAB=\JBC$.
+(b) Spins near the core of the symmetric skyrmion (color: $S_z$; arrows: in-plane part).
+(c)--(e) Sublattice directors $\bn_A$, $\bn_B=-\bm S_B$, $\bn_C$ (color: $n_z$); each has skyrmion number $-1$.
+(f)--(h) Contours $n_z=0$ of the three directors for the symmetric skyrmion ($P=0.10$, $\delta=0$), the shifted skyrmion ($P=-0.07$, $\delta=0$; arrow: shift $\bm s$) and a skyrmion off the mirror line ($\delta=0.18$).
+(i) Ring average of $|\bn_A\times\bn_C|$ for (f)--(h).
+$d=0.4$, $h=0.25$, relaxed states on a $72\times72$ periodic lattice. In all figures blue, orange and gray denote the sublattices $A$, $C$ and $B$ only.}
+\label{fig:textures}
+\end{figure*}
+
+\subsection{Point group and classification of the modes}
+
+The DMI of Eq.~\eqref{eq:model} is invariant under simultaneous rotations of lattice and spins about $\hat{\bm z}$ and under vertical mirrors, so the symmetry elements are the joint operations of the lattice point group.
+For generic couplings a skyrmion centered on a $B$ site has the point group $C_{3v}$.
+On the mirror line $\delta=0$ the rotation by $60^{\circ}$ about a $B$ site maps the sublattices $A$ and $C$ onto each other and is a symmetry; the point group is $C_{6v}$.
+
+Under this rotation the vector $\bm R_A-\bm R_C$ is rotated by $60^{\circ}$ and changes sign because $A$ and $C$ are exchanged:
+\begin{equation}
+C_6:\quad \psi\;\to\;-e^{i\pi/3}\psi=e^{-2\pi i/3}\,\psi .
+\label{eq:C6psi}
+\end{equation}
+The shift is therefore not a vector ($E_1$).
+Its complex conjugate transforms like an object of angular momentum two, and the pair $(\re\psi,\operatorname{Im}\psi)$ spans $E_2$.
+The same holds for the elliptic deformation $q$ of the whole skyrmion and for the deviatoric strain of a skyrmion lattice,
+$\varepsilon=(e_{xx}-e_{yy})+2i\,e_{xy}\to e^{2\pi i/3}\varepsilon$.
+The difference of the radii of the $A$ and $C$ skyrmions is odd under the exchange and invariant under threefold rotations: it is a $B$-type representation of $C_{6v}$ and becomes the identity representation $A_1$ of $C_{3v}$, where it is no longer distinguished from a breathing mode.
+Table~\ref{tab:modes} lists the modes and the lowest invariants that contain $\psi$.
+
+\begin{table}
+\caption{Modes of a skyrmion and of a skyrmion lattice on the mirror line, classified by $C_{6v}$ (generic point: $C_{3v}$), and the lowest-order invariants that involve the shift $\psi$. The invariants follow from Eq.~\eqref{eq:C6psi} and the mirror $\psi\to\psi^{*}$, $\varepsilon\to\varepsilon^{*}$ about the bond direction chosen as the $x$ axis.}
+\label{tab:modes}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Mode & Symbol & Representation \\
+\colrule
+$A$--$C$ shift & $\psi$ & $E_2$ \\
+Elliptic deformation & $q$ & $E_2$ \\
+Lattice shear & $\varepsilon$ & $E_2$ \\
+Radius difference & $\phi_1$ & $B$ ($A_1$ of $C_{3v}$) \\
+\colrule
+Invariant & & Consequence \\
+\colrule
+$\re(\psi\,q)$ & & raises $\Pst$ \\
+$\re\psi^{3}$ & & three directions \\
+$\re(\psi\,\varepsilon)$ & & ferroelastic lattice \\
+$\delta\,\phi_1$,\ \ $\phi_1^{2}|\psi|^{2}$ & & strip in $\delta$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Collecting the invariants, the Landau energy of one skyrmion in a lattice reads, per skyrmion,
+\begin{align}
+\mathcal F={}&\frac{a_\psi}{2}|\psi|^{2}+c_3\,\re\psi^{3}+\frac{b}{4}|\psi|^{4}\notag\\
+&-\lambda\,\re(\psi\,\varepsilon)+\frac{C}{2}|\varepsilon|^{2}+k_3\,\re\varepsilon^{3}\notag\\
+&-g\,\delta\,\phi_1+\frac{K_1}{2}\phi_1^{2}+w\,\phi_1^{2}|\psi|^{2},
+\label{eq:landau}
+\end{align}
+where the elliptic mode has been integrated out and $a_\psi\propto P-\Pst$.
+Three statements follow before any calculation.
+First, because $E_2\otimes E_2\otimes E_2$ contains $A_1$, the cubic invariant is allowed and the transition is discontinuous by symmetry.
+The cubic term requires the discreteness of the lattice, since continuous rotations forbid it; it is small for a skyrmion much larger than the lattice constant, and it selects three directions $\alpha$ related by $120^{\circ}$.
+Second, the shift couples linearly to lattice shear, in contrast to a vector-like internal coordinate, which could couple to strain only quadratically.
+Third, off the mirror line the radius difference is induced linearly in $\delta$ and feeds back on the doublet through $w$.
+The following sections determine $a_\psi$, the coefficients and their dependence on $d$, $h$ and $\delta$.
+Figure~\ref{fig:phase} gives the resulting map in the $(\delta,P)$ plane.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{paper_fig2_phase_diagram.pdf}
+\caption{The $A$--$C$ shift sets in before the noncollinear transition, continuously near the mirror line and through a first-order segment at the edge of a strip of half-width $\simeq0.2\,d$.
+Black circles: zero of the shift doublet of the lattice Hessian. Green squares: energy crossing of the shifted and symmetric branches (bars: bracket of the crossing).
+$\delta_t$: the continuous onset reaches $P=0$ and the transition becomes first order; $\delta_e$: edge of the strip.
+Gray: elongation (stripe) instability of the skyrmion and bulk transition $P_b$. $d=0.4$, $h=0.25$.}
+\label{fig:phase}
+\end{figure}
+
+%======================================================================
+\section{Canting-field description}
+\label{sec:theory}
+
+Near $P=0$ the soft deformation of the collinear state is a canting of $A$ and $C$ in opposite directions.
+We write the spins as $\bm S_A=\bn+\JBC\bphi$, $\bm S_B=-\bn$, $\bm S_C=\bn-\JAB\bphi$ to first order, with a tangent field $\bphi\perp\bn$.
+The state with $\bphi=0$ lives on $S^{2}$; a uniform $|\bphi|=\phi_0$ is the noncollinear state on SO(3).
+A gradient expansion of Eq.~\eqref{eq:model} gives, per unit cell,
+\begin{align}
+F={}&\tfrac34 J_\Sigma|\tilde\nabla\bn|^{2}-h\,n_z
++\Big[\rho_P+\frac{h\,n_z}{2}\big(\JAB^{2}+\JBC^{2}\big)\Big]|\bphi|^{2}\notag\\
+&+\tfrac34\,T\,|\tilde\nabla\bphi|^{2}+\frac{u}{2}|\bphi|^{4}+\Sigma\,\hat{\bm z}_\perp\!\cdot\bphi ,
+\label{eq:F}
+\end{align}
+with
+\begin{gather}
+\rho_P=\tfrac32(\JAB+\JBC)\,P,\qquad u=\tfrac34(\JAB+\JBC)^{2}\,T,\notag\\
+T=\JAB\JBC\JCA,\qquad J_\Sigma=\JAB+\JBC-\JCA,\notag\\
+\Sigma=-h\,(\JBC-\JAB)\Big[1+\frac{\JCA}{2J_\Sigma}\Big].
+\label{eq:coeffs}
+\end{gather}
+Here $\tilde\nabla_i=\partial_i-d\,(\hat{\bm z}\times\hat{\bm e}_i)\times$ is the covariant derivative that absorbs the DMI, and $\hat{\bm z}_\perp$ is the projection of $\hat{\bm z}$ on the tangent plane of $\bn$.
+Equation~\eqref{eq:F} omits terms in which the curvature of $\bn$ changes the mass of $\bphi$ and a third-order gradient term discussed in Sec.~\ref{sec:threshold}; both are kept in the reductions below.
+
+Three features of Eq.~\eqref{eq:F} determine what follows.
+
+\emph{The mass.} The quadratic coefficient is proportional to $P$ and to the local field $h\,n_z$.
+In the core of a skyrmion $n_z<0$, and the field lowers the mass of the canting field there.
+
+\emph{The gradient term.} For $d=0$ the quadratic form of $\bphi$ on a Belavin--Polyakov texture~\cite{Belavin1975} is of the Bogomolny type $\Pi^{\dagger}\Pi\ge0$, with zero modes given by regular tangent fields.
+Pure exchange therefore softens the interior of a skyrmion at the same point $P=0$ as the bulk, and the positions of the zeros of $\bphi$ are degenerate at quadratic order.
+A threshold inside the collinear phase requires the DMI.
+
+\emph{The source.} The last term is a force on $\bphi$ that exists only in a field and off the mirror line, $\Sigma\propto h\,\delta$.
+It combines the direct Zeeman force with a term $\propto\JCA(\JBC-\JAB)\,\bphi\cdot(\nabla^{2}\bn)_\perp$ through the equilibrium condition of the texture.
+We have checked it against the lattice: the radial profile of the force induced by $\delta=0.01$ on a mirror-line skyrmion agrees with $-\Sigma\sin\theta$ to within $0.2\%$ for three parameter sets, whereas the Zeeman part alone falls short by $16\%$.
+
+The uniform quartic term reproduces the condensation energy of the noncollinear state, $E_{\rm cond}=\rho_P^{2}/2u=\tfrac32P^{2}/T$.
+
+%======================================================================
+\section{Onset on the mirror line}
+\label{sec:threshold}
+
+\subsection{Rigid shift}
+
+Suppose first that the three sublattice textures are displaced rigidly by $\bm\epsilon_A$, $\bm\epsilon_B$, $\bm\epsilon_C$.
+The energy to second order is
+\begin{equation}
+E_2=\frac{\mu}{2}\Big[\JAB(\bm\epsilon_A-\bm\epsilon_B)^{2}+\JBC(\bm\epsilon_B-\bm\epsilon_C)^{2}-\JCA(\bm\epsilon_A-\bm\epsilon_C)^{2}\Big],
+\label{eq:rigid}
+\end{equation}
+with $\mu>0$ a property of the texture.
+The determinant of this form in the relative coordinates is proportional to $P$: rigid relative displacements soften exactly at the zero-field bulk boundary.
+On-site terms such as the Zeeman energy are invariant under a translation of one sublattice texture and do not enter Eq.~\eqref{eq:rigid}.
+This explains two numerical observations.
+The Hessian of the relaxed lattice skyrmion, restricted to rigid displacements, vanishes at $P=-0.012$ and $-0.016$ for $h=0.25$ and $0.35$ ($d=0.4$), close to zero and nearly independent of the field.
+The true onset lies at $\Pst=+0.033$: the shift of the threshold into the collinear phase comes entirely from the deformation that accompanies the displacement.
+
+\subsection{Radial eigenvalue problem}
+
+On the mirror line a deformation that is odd under the exchange of $A$ and $C$, $(\bm u_A,\bm u_B,\bm u_C)=(\bm\eta,0,-\bm\eta)$, decouples, and the Hessian reduces to an operator on a single tangent field (Appendix~\ref{app:radial}),
+\begin{equation}
+H_-=3P-P\,\rho+\JCA\,G+\gamma\,h\cos\theta,\qquad \gamma=1-\frac{\JCA}{2J_\Sigma}.
+\label{eq:Hminus}
+\end{equation}
+Here $\theta(r)$ is the profile of the skyrmion, $\rho$ its exchange and DMI energy density, and $G\ge0$ the Hessian of the chiral-magnet functional of $\bn$, which annihilates the translation modes.
+The onset is the point where the lowest eigenvalue of $H_-$ in the sector of angular momentum one vanishes,
+\begin{equation}
+3\Pst=-\min\operatorname{eig}\big[\JCA\,G+\gamma\,h\cos\theta-\Pst\rho\big].
+\label{eq:eig}
+\end{equation}
+All lengths of the texture scale as $1/d$ and all energies in Eq.~\eqref{eq:eig} as $d^{2}$, so that
+\begin{equation}
+\Pst=\frac{d^{2}}{3}\,F(b),\qquad b=\frac{h}{d^{2}} .
+\label{eq:scaling}
+\end{equation}
+The origin of the scale $d^{2}$ is visible if the DMI is written as an SO(3) gauge field: the coupling between sublattices acquires an anisotropy and a gauge curvature of order $d^{2}$.
+The field enters only through the term $\gamma h\cos\theta$, which lowers the stiffness where $n_z<0$.
+The soft mode is accordingly a relative displacement concentrated in the core; its average $\langle n_z\rangle$ runs from $-0.70$ at $b=1.3$ to $-0.23$ at $b=8$.
+
+Because $G$ annihilates the translation mode $\bm t$, a trial mode $f(r)\,\bm t$ turns Eq.~\eqref{eq:eig} into a scalar Sturm--Liouville problem,
+\begin{equation}
+3\Pst\ge-\min_f\frac{\int r\,dr\,W(r)\big[\tfrac34\JCA f'^{2}+\gamma h\cos\theta\,f^{2}\big]}{\int r\,dr\,W(r)\,f^{2}},
+\label{eq:scalar}
+\end{equation}
+with the weight $W=(\theta'^{2}+\sin^{2}\theta/r^{2})/2$.
+For $b\le8$ this bound gives $98\%$ of the solution of Eq.~\eqref{eq:eig}: the soft mode is a translation mode multiplied by a radial envelope.
+The numerical solution is summarized by
+\begin{equation}
+\Pst/d^{2}\simeq0.149+0.069\ln b\qquad(1.3\le b\le8),
+\label{eq:Ffit}
+\end{equation}
+accurate to $2\%$ (Fig.~\ref{fig:scaling}).
+Replacing the profile by a Belavin--Polyakov profile of the same radius overestimates $\Pst$ by $18\%$--$50\%$, and the error does not decrease with $b$.
+The reason is that $\Pst$ is what remains of order $d^{2}$ after terms of order $h$ cancel, so that corrections of relative order $1/b$ to the profile enter at leading order.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{paper_fig3_threshold_scaling.pdf}
+\caption{The onset of the shift scales as $\Pst=d^{2}F(h/d^{2})/3$.
+Lines: radial eigenvalue problem, Eq.~\eqref{eq:eig}, in the limit $d\to0$ and its Belavin--Polyakov approximation.
+Open squares: the same problem at finite $d$ with self-consistent $\JCA$. Filled symbols: zero of the shift doublet of the lattice Hessian.
+The lattice values lie above the continuum by the level repulsion with the elliptic mode, which grows as $d^{4}$ at fixed $b$ (the four lattice points at $b=1.56$; Table~\ref{tab:onset}).}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Level repulsion with the elliptic mode}
+
+Table~\ref{tab:onset} compares Eq.~\eqref{eq:eig} with the lattice Hessian.
+The magnitude and the scaling with $d^{2}$ are reproduced, but the lattice onset is higher by up to $30\%$ and depends on the field by less than $2\%$ at $d=0.4$, whereas Eq.~\eqref{eq:Ffit} predicts $17\%$ between $h=0.25$ and $0.35$.
+
+The difference is the first invariant of Table~\ref{tab:modes}.
+On the lattice, bonds from sublattice $s$ to $s+1$ point in only three directions, and the odd part of the bond sum is a third-order derivative,
+$\tfrac18\re(\partial_x+i\partial_y)^{3}$ for the exchange part, with a DMI partner of the same trigonal symmetry.
+This operator connects angular momenta one and two, i.e., the shift and the elliptic deformation.
+With all lengths $\propto1/d$ the matrix element scales as $V\propto d^{3}$.
+Rotating the two lowest doublets of the lattice Hessian into a pure shift (no weight on $B$) and a pure elliptic mode gives a two-level problem with $E_s=\sigma_s(P-P_{s0})$, $\sigma_s\simeq2.9$, and
+\begin{equation}
+\Pst=P_{s0}+\frac{V^{2}}{\sigma_s E_q}.
+\label{eq:twolevel}
+\end{equation}
+The pure-shift threshold $P_{s0}$ agrees with the continuum value within $1\%$--$7\%$, and Eq.~\eqref{eq:twolevel} reproduces the lattice onset within $2.5\%$ for all five parameter sets.
+At fixed $b=1.56$ we find $V\simeq0.26\,d^{3}$ and $E_q\simeq0.13\,d^{2}$, hence a correction $\simeq0.17\,d^{4}$ to $\Pst$.
+The weak field dependence of the lattice onset is thus not an exact property.
+At low field the elliptic mode is soft (the skyrmion is close to its elongation instability), the repulsion is large, and it compensates the decrease of $F(b)$; at $h=0.35$ the repulsion is negligible and the continuum value is recovered.
+We have no closed expression for $V$; $8\%$--$17\%$ of it arises indirectly through the static trigonal deformation of the $A$ and $C$ skyrmions that the same third-order term produces.
+
+\begin{table*}
+\caption{Onset of the shift on the mirror line. $P_{s0}$: threshold of the pure shift from the continuum problem, Eq.~\eqref{eq:eig}, and from the lattice Hessian projected on pure modes; $E_q$: eigenvalue of the elliptic mode; $V$: mixing; $\Pst$: two-level formula, Eq.~\eqref{eq:twolevel}, and full lattice Hessian. Resolution of the lattice values: $\pm0.001$. Dash: not computed.}
+\label{tab:onset}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+ & \multicolumn{2}{c}{$P_{s0}$} & & & \multicolumn{2}{c}{$\Pst$}\\
+$(d,h)$ & cont. & lattice & $E_q$ & $V$ & Eq.~\eqref{eq:twolevel} & lattice\\
+\colrule
+$(0.3,\,0.14)$ & 0.0159 & 0.0157 & 0.0128 & 0.0074 & 0.0172 & 0.0170\\
+$(0.4,\,0.25)$ & 0.0281 & 0.0288 & 0.0213 & 0.0167 & 0.0332 & 0.0330\\
+$(0.4,\,0.35)$ & 0.0330 & 0.0324 & 0.0952 & 0.0169 & 0.0334 & 0.0334\\
+$(0.5,\,0.39)$ & 0.0434 & 0.0464 & 0.0289 & 0.0302 & 0.0571 & 0.0557\\
+$(0.6,\,0.5625)$ & ---    & 0.0686 & 0.0357 & 0.0478 & 0.0912 & 0.0912\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Internal frequency}
+
+The softening is visible in the dynamics before the onset.
+The linearized Landau--Lifshitz frequency of the shift doublet follows $\omega\simeq3(P-\Pst)$:
+for $d=0.4$, $h=0.25$ we find $0.273$, $0.150$, $0.088$ and $0.037$ at $P-\Pst=0.087$, $0.047$, $0.027$ and $0.011$, with nearly the same values at $h=0.35$.
+The edge of the bulk optical branch is $3P+h$, so the internal mode is a bound state at $h+3\Pst$ below the continuum.
+A three-sublattice Thiele description~\cite{Thiele1973} with gyrocouplings of signs $(+,-,+)$ reproduces the zero-field value $3P$.
+
+%======================================================================
+\section{Off the mirror line: the strip}
+\label{sec:strip}
+
+For $\delta\ne0$ the symmetry is $C_{3v}$ and the source term of Eq.~\eqref{eq:F} acts.
+On an axisymmetric skyrmion $\hat{\bm z}_\perp$ points along the polar direction, and the induced canting is axisymmetric: the $A$ and $C$ skyrmions acquire different radii while their centers stay together [Fig.~\ref{fig:textures}(h)].
+Its amplitude $\phi_1(r)$ obeys
+\begin{equation}
+(K_0+3P)\,\phi_1+u\,\phi_1^{3}=\tfrac12\Sigma\sin\theta ,
+\label{eq:phi1}
+\end{equation}
+where $K_0$ is the radial operator of the sector of angular momentum zero.
+Source and mass are both of order $d^{2}$, so $\phi_1/\delta$ is of order one and independent of $d$; its maximum is $2.3$--$2.7$ on the lattice for $d=0.3$ and $0.4$, at a radius $\propto1/d$.
+
+The quartic term of Eq.~\eqref{eq:F} then adds $3u\phi_1^{2}$ and $u\phi_1^{2}$ to the masses of the two components of the shift doublet, which is the invariant $w\phi_1^{2}|\psi|^{2}$ of Eq.~\eqref{eq:landau}.
+The threshold moves down by an amount $\propto\delta^{2}$ that does not scale with $d$, while $\Pst(0)\propto d^{2}$.
+The half-width of the strip in which the onset precedes the bulk transition is therefore proportional to $d$.
+The lattice thresholds for $d\le0.5$ at $b=1.56$ follow
+\begin{equation}
+\frac{\Pst(\delta)}{\Pst(0)}\simeq1-\Big(\frac{\delta}{0.2\,d}\Big)^{2}
+\label{eq:strip}
+\end{equation}
+at small $\delta$.
+
+\subsection{Comparison of the reduced theory with the lattice}
+
+The reduction of Eq.~\eqref{eq:F} to radial problems (Appendix~\ref{app:radial}) has no input from the lattice.
+At fixed $b$ its results for $d=0.2$ to $0.5$ collapse when $\delta$ is measured in units of $d$ and $P$ in units of $P_{s0}$.
+Compared with the lattice it gives the right structure but threshold shifts that are $1.3$--$1.5$ times too large [Fig.~\ref{fig:effective}(a)].
+The cause is the level repulsion of Sec.~\ref{sec:threshold}.
+The lattice raises the threshold of the doublet by $\Delta P_{\rm hyb}=0.0050$ ($d=0.4$, $h=0.25$) but not that of the radius-difference mode, whose own softening point is $P_{m0}=-0.0126$.
+Since $\phi_1\propto\delta/(\Pst-P_{m0})$, the continuum, whose threshold is closer to $P_{m0}$, overestimates $\phi_1$ and the mass it generates.
+Adding the single constant $\Delta P_{\rm hyb}$ to the doublet threshold brings the ratio of predicted to measured shift to $1.07$, $1.00$ and $0.91$ at $\delta=0.02$, $0.04$ and $0.06$, and the induced canting at threshold to within $4\%$ [Figs.~\ref{fig:effective}(a) and \ref{fig:effective}(c)].
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{paper_fig4_effective_vs_lattice.pdf}
+\caption{The reduced canting-field theory reproduces the lattice once the threshold of the shift doublet is raised by the level-repulsion constant $\Delta P_{\rm hyb}$.
+(a) Onset $\Pst(\delta)$. (b) Effective quartic coefficient at the onset, normalized to $\delta=0$. (c) Maximum of the induced radius-difference canting $\phi_1$ at the onset.
+Magenta dashed: reduced theory. Green solid: reduced theory with $\Delta P_{\rm hyb}=0.0050$. Black circles: lattice [in (b) the values of Table~\ref{tab:landau}]. $d=0.4$, $h=0.25$.}
+\label{fig:effective}
+\end{figure*}
+
+\subsection{The fold}
+
+The strip does not end where the parabola of Eq.~\eqref{eq:strip} reaches the bulk transition.
+As $P$ decreases along the threshold line the mass of the radius-difference mode decreases as well, $\phi_1$ grows faster than linearly, and the generated mass overtakes the decrease of the bare mass of the doublet: the threshold line folds back.
+The fold is captured by two algebraic equations for the amplitude $\phi_1$ (Appendix~\ref{app:fold}),
+\begin{align}
+3(P-P_{m0})\,\phi_1+\beta u\,\phi_1^{3}&=\varsigma\,\delta, \notag\\
+3(P-P_{s0})+3\alpha u\,\phi_1^{2}&=0 ,
+\label{eq:foldeqs}
+\end{align}
+with constants $\alpha$, $\beta$ and $\varsigma$ of order one.
+With $y=P_{s0}-P$ and $\Delta=P_{s0}-P_{m0}$ the threshold line is
+\begin{equation}
+\delta(y)=\frac{(3\Delta-\kappa y)\sqrt y}{N},\quad \kappa=3-\frac{\beta}{\alpha},\quad N=\varsigma\sqrt{\alpha u},
+\label{eq:foldline}
+\end{equation}
+or, in terms of $t=\kappa y/\Delta$,
+\begin{equation}
+\frac{\delta}{\delta_e}=\frac{\sqrt t\,(3-t)}{2},\quad P=P_{s0}-\frac{\Delta}{\kappa}\,t,\quad \delta_e=\frac{2\Delta^{3/2}}{N\sqrt\kappa}.
+\label{eq:fold}
+\end{equation}
+The shape of the line is a parameter-free curve; the three constants only set the position of its end $\delta_e$, reached at $t=1$.
+Because $\Delta\propto d^{2}$ and $N\propto d^{2}$, $\delta_e\propto d$.
+At small $\delta$ Eq.~\eqref{eq:foldline} reduces to $P_{s0}-P=(N\delta/3\Delta)^{2}$.
+A fit of $\kappa$ and $N$ to twelve thresholds of the reduced theory ($b=1.56$, $d=0.2$--$0.5$) gives $\kappa=1.035$ with residuals of $2\times10^{-4}d$ and places the fold at $\delta_e=0.155\,d$.
+Without the saturation term ($\beta=0$, $\kappa=3$) the fold would come at $0.091\,d$: the end of the strip is set by the saturation of the induced radius difference.
+
+%======================================================================
+\section{Order of the transition and the end of the strip}
+\label{sec:order}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{paper_fig5_single_skyrmion_onset.pdf}
+\caption{On the mirror line the $A$ and $C$ parts of a single skyrmion separate continuously within numerical resolution below $\Pst$, while both become elliptic.
+(a)--(d) Relaxed skyrmions at $P=0.10$, $0$, $-0.04$ and $-0.07$ (color: $n_z$ of $A$; contours $n_z=0$ of $A$, $C$ and $B$ as in Fig.~\ref{fig:textures}).
+(e) Separation $s$ of the $A$ and $C$ cores; dashed: fit $\propto\sqrt{\Pst-P}$ near the onset.
+(f) Schematic Landau energy of Eq.~\eqref{eq:landau} with the cubic invariant for $a_\psi<0$: three minima along the $A$--$C$ bond directions (dots) and three saddles (crosses).
+$d=0.4$, $h=0.25$. No error bars: the relaxed states are converged to $10^{-12}$ in the energy.}
+\label{fig:onset}
+\end{figure*}
+
+On the mirror line the relaxed separation of the cores follows $s=2.0\sqrt{\Pst-P}$ near the onset [Fig.~\ref{fig:onset}(e)], with no hysteresis when $P$ is swept in both directions.
+This is consistent with the discontinuity required by symmetry, because the cubic coefficient is small.
+Measured on the lattice at $P=\Pst+0.004$ in the normalization of a unit eigenvector, $c_3=1.9\times10^{-4}$ and $b=9.2\times10^{-3}$ ($d=0.4$, $h=0.25$); the jump $\sim2c_3/b$ corresponds to a core separation of the order of $10^{-2}$ lattice constants.
+The cubic term has two sources of similar size: a direct cubic vertex of the shift, which continuous rotations forbid, and an allowed vertex of two shifts and one elliptic deformation combined with the mixing of Eq.~\eqref{eq:twolevel}.
+Both need the third-order lattice term once.
+Below the onset the cubic term locks $\alpha$ to the three directions of the nearest-neighbor $A$--$C$ bonds [Fig.~\ref{fig:onset}(f)], and the skyrmion elongates [Figs.~\ref{fig:onset}(b)--\ref{fig:onset}(d)] until it runs out into a stripe at $P\simeq-0.07$, shortly before $P_b=-0.083$.
+
+Off the mirror line the two ingredients of the jump change in opposite directions (Table~\ref{tab:landau}).
+The effective quartic coefficient is $b=b_0-2\,\bm g\!\cdot\!H^{-1}\bm g$, where $\bm g$ couples $|\psi|^{2}$ to all other modes.
+About $70\%$ of the reduction passes through fluctuations of the radius difference, a channel that is closed on the mirror line and opens with $\phi_1\propto\delta$.
+The reduction grows as $\delta^{2}$ and $b$ extrapolates to zero at $\delta\simeq0.077$, i.e., $0.19\,d$; in the reduced theory the same happens at $0.155\,d$, at the fold.
+At $\delta=0.07$ the cubic coefficient is $3.5$ times its mirror-line value and $b$ has dropped to a fifth.
+The jump becomes comparable to the shift itself, and the transition is visibly first order.
+
+\begin{table}
+\caption{Landau coefficients of the shift doublet on the lattice at $P=\Pst+0.004$ for $d=0.4$, $h=0.25$ (unit-norm eigenvector). $b_0$: bare quartic coefficient; $b$: effective coefficient after elimination of all other modes; $m=0$ share: fraction of the reduction that passes through the radius-difference channel.}
+\label{tab:landau}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+$\delta$ & 0 & 0.02 & 0.04 & 0.06 & 0.07\\
+\colrule
+$c_3$ ($10^{-4}$) & 1.9 & 1.3 & 0.7 & 5.0 & 6.6\\
+$b_0$ ($10^{-3}$) & 9.6 & 9.9 & 12.0 & 16.6 & 18.8\\
+$b$ ($10^{-3}$) & 9.2 & 8.8 & 8.0 & 4.8 & 2.0\\
+$m=0$ share & 0.01 & 0.50 & 0.67 & 0.68 & 0.70\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Figure~\ref{fig:phase} shows the result for $d=0.4$, $h=0.25$.
+For $\delta<\delta_t\simeq0.07=0.175\,d$ the onset is continuous within resolution.
+Between $\delta_t$ and $\delta_e\simeq0.08$--$0.085$ ($0.20$--$0.21\,d$) the shifted and the symmetric skyrmion coexist, and the transition, located by the crossing of their energies, drops steeply: $P_c\simeq0$ to $-0.02$ at $\delta=0.075$ and $P_c\simeq-0.035$ at $\delta=0.08$.
+Beyond $\delta_e$ no shifted state exists down to the elongation instability; the boundary is nearly vertical.
+The reduced theory with $\Delta P_{\rm hyb}$ places the fold at $\delta\simeq0.085$--$0.09$, in agreement with $\delta_e$, but it cannot produce the first-order segment: its effective quartic coefficient near the edge is as small as on the lattice [Fig.~\ref{fig:effective}(b)], yet an axisymmetric reduction has no cubic term.
+The first-order segment has been located at this one parameter set only; the scaling of $\delta_t$ and $\delta_e$ with $d$ is an expectation based on Eqs.~\eqref{eq:strip} and \eqref{eq:fold}.
+
+%======================================================================
+\section{Skyrmion lattice}
+\label{sec:lattice}
+
+We now place skyrmions on a triangular lattice of spacing $18$, on the mirror line with $d=0.4$, and ask how the shifts of neighboring skyrmions arrange.
+Two competing tendencies follow from Eq.~\eqref{eq:landau}.
+Aligned shifts, $\langle\psi\rangle\ne0$, gain the elastic energy $\lambda^{2}s^{2}/2C$ if the lattice may deform.
+On a rigid lattice only the direct interaction between the shifts of neighbors remains.
+
+\subsection{Rigid hexagonal lattice}
+
+With the box fixed to the hexagonal shape, each skyrmion chooses one of the three locked directions, and neighbors avoid choosing the same one.
+The lowest state found in $3\times3$ and $6\times6$ boxes for $P\ge-0.02$ is the three-sublattice arrangement in which the directions differ by $120^{\circ}$ between the three sublattices of the skyrmion lattice [Fig.~\ref{fig:ferro}(a)].
+It has $\langle\psi\rangle=0$ and no macroscopic anisotropy.
+A fit of the energies of several arrangements in the $6\times6$ box to the two bilinear nearest-neighbor couplings allowed by symmetry, $\cos(\alpha_i-\alpha_j)$ and $\cos(\alpha_i+\alpha_j-2\varphi_{ij})$ with $\varphi_{ij}$ the bond angle, gives a dominant isotropic term that disfavors equal directions and grows roughly as $s^{2}$ (from $0.6$ to $13.6\times10^{-4}$ per bond between $P=0.02$ and $-0.04$ at $h=0.25$).
+At short range this is a three-state antiferromagnetic Potts interaction, whose ground states on the triangular lattice are the three-colorings.
+Other staggered arrangements obtained from random initial directions use the same three directions and lie within $0.5\times10^{-4}$ per skyrmion of the three-sublattice one at $P=-0.04$; we treat the latter as the representative of a nearly degenerate set.
+The aligned arrangement costs $A(P)=1.6$, $13.7$, $32.6$ and $56.0\times10^{-4}$ per skyrmion at $P=0.02$, $0$, $-0.02$ and $-0.04$.
+
+Even in a rigid box the skyrmion centers move.
+In the three-sublattice arrangement all centers are displaced by the same amount ($0.20$ at $P=-0.04$), nearly perpendicular to the local shift.
+This follows from the nearest-neighbor force allowed by symmetry,
+\begin{equation}
+f_i=k_1\sum_j\psi_j^{*}e^{-i\varphi_{ij}}+k_3\sum_j\psi_j\,e^{-3i\varphi_{ij}},
+\label{eq:force}
+\end{equation}
+with real $k_1$ and $k_3$.
+The first term becomes the continuum coupling to strain at long wavelength; the second is a lattice-scale term.
+In the three-sublattice arrangement the first sum vanishes and the second gives a force of equal magnitude on every skyrmion, perpendicular to its shift.
+Equation~\eqref{eq:force} with $k_3$ alone accounts for the displacements of that arrangement exactly and for $70\%$ of the variance in random arrangements, with the same coefficient within $15\%$.
+
+\subsection{Deformable lattice}
+
+To let the lattice deform we relax the same configurations in boxes with $E_2$ strain $\varepsilon$ of several magnitudes and orientations at fixed number of skyrmions (Appendix~\ref{app:numerics}).
+The energy of the aligned state is described by
+\begin{equation}
+E_{\rm al}(\varepsilon)=A-\sigma|\varepsilon|+\frac{C}{2}|\varepsilon|^{2}+k_3|\varepsilon|^{3}\cos(3\arg\varepsilon),
+\label{eq:Eal}
+\end{equation}
+with $\sigma=\lambda s\cos(\alpha+\arg\varepsilon)$.
+We find the following.
+
+\emph{The coupling is linear in the shift.} $\sigma/s=0.21$--$0.26$ over the range $s=0.4$--$1.7$ at $h=0.25$.
+It is three to four times smaller at $h=0.35$, in line with the expectation that strain acts on the elliptic mode and reaches the shift through the mixing $V/E_q$, which is large at low field.
+
+\emph{The preferred strain is a stretch perpendicular to the shift.}
+If the direction $\alpha$ were free, the gain $\sigma^{2}/2C$ would not depend on the orientation of $\varepsilon$.
+Since the cubic invariant locks $\alpha$ to a bond direction, the optimal strain has $\arg\varepsilon=-\alpha$, a stretch along the bisector of two bonds, perpendicular to the common shift [Fig.~\ref{fig:ferro}(b)].
+A simple shear of the box has its principal axis $30^{\circ}$ away and should couple with $\cos30^{\circ}=0.87$; the measured ratio of $\sigma$ is $0.83$--$0.88$ for $s\ge0.7$.
+
+\emph{The harmonic stiffness is isotropic, with a cubic correction.}
+$C$ is independent of orientation for a hexagonal lattice, but the invariant $\re\varepsilon^{3}$ is allowed.
+It vanishes for simple shear, in agreement with the quadratic and even dependence on shear that we observe up to $|\varepsilon|=0.19$.
+Along the bisector three strain magnitudes ($0.056$, $0.111$, $0.222$) are fitted by Eq.~\eqref{eq:Eal} with the $C$ of simple shear and $k_3\simeq-1.2$ ($h=0.25$) and $-0.6$ ($h=0.35$), nearly independent of $P$.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{paper_fig6_ferroelastic_lattice.pdf}
+\caption{In a skyrmion lattice the shift couples linearly to the $E_2$ strain, and the lattice becomes ferroelastic once the shift is sizable.
+(a) Rigid hexagonal box ($6\times6$ skyrmions, $P=-0.04$): the shifts (arrows, enlarged four times) are staggered by $120^{\circ}$ and $\langle\psi\rangle=0$.
+(b) Box stretched along the bisector ($|\varepsilon|=0.111$): all shifts point along one bond direction.
+(c) Energy $E^{*}$ of the aligned, optimally strained lattice relative to the rigid lattice, per skyrmion; black: $h=0.25$, green: $h=0.35$.
+Open symbols, dashed: simple shear, shown for comparison because its orientation is $30^{\circ}$ away from the optimum and underestimates the gain. Filled symbols, solid: bisector strain.
+Gray band: energy resolution; dotted lines: onset $P_s$ of the shift for each field.
+(d) Optimal strain. $d=0.4$; energies are background subtracted and corrected for the lattice pressure.}
+\label{fig:ferro}
+\end{figure*}
+
+\subsection{Ferroelastic transition}
+
+Minimizing Eq.~\eqref{eq:Eal} gives the energy of the aligned and strained state relative to the rigid lattice; to harmonic order
+\begin{equation}
+E^{*}=A-\frac{\sigma^{2}}{2C}=s^{2}\Big[\frac{A}{s^{2}}-\frac{\lambda^{2}}{2C}\Big],\qquad |\varepsilon^{*}|=\frac{\lambda s}{C}.
+\label{eq:Estar}
+\end{equation}
+The lattice is ferroelastic~\cite{Aizu1970,Salje2012} where $E^{*}<0$: it has three equivalent strained states, one for each locked direction, and the transition from the staggered state is first order.
+Both terms in the bracket are of the same order.
+$\lambda^{2}/2C$ is nearly independent of $P$ ($\simeq0.008$ for simple shear at $h=0.25$), while $A/s^{2}$, the cost per unit $s^{2}$ of giving up the staggered arrangement, decreases as the shift grows (from $0.0095$ at $s=0.13$ to $0.0055$ at $s=1.0$).
+
+Table~\ref{tab:ferro} and Figs.~\ref{fig:ferro}(c) and \ref{fig:ferro}(d) give the result with the bisector strain and the cubic elastic term.
+At $h=0.25$ the strained state is lower by $7\times10^{-4}$ per skyrmion at $P=0$ and at the resolution limit at $P=0.02$: the ferroelastic transition lies at $P_{\rm fe}\simeq0.01$--$0.02$, within $0.01$--$0.02$ of the onset of the shift in the lattice, $P_s\simeq0.03$.
+At $h=0.35$, where $\lambda^{2}/2C$ is three times smaller, the two states are degenerate within $2\times10^{-4}$ for $0.02\ge P\ge-0.02$, and the strained state is clearly lower only below $P\simeq-0.03$.
+The spontaneous strain grows with the shift and reaches $|\varepsilon^{*}|\simeq0.08$ at $P=-0.04$; the optimal simple shear reaches $0.12$ at $P=-0.08$, next to the bulk transition ($h=0.25$).
+
+\begin{table*}
+\caption{Aligned skyrmion lattice under strain, $d=0.4$. $\sigma$: linear coupling of Eq.~\eqref{eq:Eal} for simple shear (s) and for the bisector stretch (b); $E^{*}$: energy relative to the rigid hexagonal lattice, per skyrmion; $\varepsilon^{*}$: optimal bisector strain. Energy resolution: about $1\times10^{-4}$.}
+\label{tab:ferro}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$h$ & $P$ & $\sigma_{\rm s}$ & $\sigma_{\rm b}$ & $E^{*}_{\rm s}$ ($10^{-4}$) & $E^{*}_{\rm b}$ ($10^{-4}$) & $\varepsilon^{*}$\\
+\colrule
+0.25 & $0.02$  & 0.029 & 0.040 & $0.0$   & $-1.4$ & 0.014\\
+0.25 & $0$     & 0.081 & 0.106 & $+1.3$  & $-6.6$ & 0.037\\
+0.25 & $-0.02$ & 0.143 & 0.181 & $-2.6$  & $-21$  & 0.058\\
+0.25 & $-0.04$ & 0.215 & 0.276 & $-19$   & $-59$  & 0.081\\
+0.35 & $0.02$  & 0.012 & 0.014 & $0.0$   & $-0.3$ & 0.012\\
+0.35 & $0$     & 0.018 & 0.022 & $-1.5$  & $-2.2$ & 0.020\\
+0.35 & $-0.02$ & 0.044 & 0.050 & $+1.7$  & $-0.3$ & 0.038\\
+0.35 & $-0.04$ & 0.041 & 0.054 & $-1.2$  & $-6.3$ & 0.045\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The statement supported by these data is therefore that the ferroelastic distortion starts together with the shift ($h=0.25$) or after a narrow interval in which staggered and strained states are nearly degenerate ($h=0.35$).
+A distinct intermediate phase with staggered shifts on an undistorted lattice is not established by our resolution.
+
+%======================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\emph{Why the simple model is representative.}
+The chain of results rests on three properties and not on the details of Eq.~\eqref{eq:model}:
+a collinear state whose soft mode cants two equivalent sublattices against each other, a symmetry operation that exchanges them and rotates space by $60^{\circ}$, and a chiral interaction that sets a length $\propto1/d$.
+The first makes the rigid relative displacement soften at the bulk boundary [Eq.~\eqref{eq:rigid}], the third moves the threshold into the collinear phase by an amount $\propto d^{2}$ [Eq.~\eqref{eq:scaling}], and the second fixes the representation and with it the three couplings of Table~\ref{tab:modes}.
+Any three-sublattice magnet with these properties has the same Landau energy, Eq.~\eqref{eq:landau}; the model supplies the coefficients.
+
+\emph{Relation to anisotropic DMI.}
+Osorio \emph{et al.}~\cite{Osorio2019} studied the isotropic triangular antiferromagnet, deep in the noncollinear regime, with $D_x\ne D_y$.
+They found that the sublattice cores separate along $x$ or $y$ and that the skyrmion crystal distorts into isosceles triangles, and that neither happens for isotropic DMI.
+An anisotropy $D_x-D_y$ is a field conjugate to an $E_2$ quantity.
+In Eq.~\eqref{eq:landau} it induces $\psi$ and $\varepsilon$ together, with a susceptibility $\chi_\psi=1/(a_\psi-\lambda^{2}/C)$ that grows on approaching the instability described here.
+Their observation and ours are the forced and the spontaneous version of the same coupling.
+
+\emph{Observable consequences.}
+(1) In a ferroelastic skyrmion lattice the six first-order magnetic Bragg peaks split into two sets, with a relative difference of the wave numbers of order $|\varepsilon^{*}|$, up to about $10\%$, equivalent to a change of the lattice angle by several degrees.
+(2) Three ferroelastic domains exist, and a uniaxial stress in the plane selects one of them and with it the direction of the sublattice shift.
+(3) A lattice with staggered shifts has a $\sqrt3\times\sqrt3$ superstructure of the skyrmion lattice and weak superlattice reflections.
+(4) The internal mode of Sec.~\ref{sec:threshold} is a resonance below the optical edge whose frequency vanishes linearly in $P-\Pst$.
+(5) The onset depends on $d$ as $d^{2}$ and only weakly on the field, and the instability is confined to $|\delta|\lesssim0.2\,d$: materials or strain states close to the mirror line are required.
+
+\emph{Zeros of the canting field.}
+Beyond the bulk transition the canting field of the skyrmion lattice has two zeros per skyrmion, on opposite sides of the core at a distance $\simeq1.8$ radii and on an axis perpendicular to the shift.
+The zeros are the points where the three sublattices are collinear, i.e., the $\mathbb Z_2$ vortices of the noncollinear state~\cite{Kawamura1984}, and their number, twice the skyrmion number, is the lattice version of the counting rule derived in Ref.~\cite{WonMain}.
+The present paper does not rely on that reference; the shift studied here is the stage before the zeros become well defined.
+
+\emph{Limitations.}
+The first-order segment at the edge of the strip and the ferroelastic transition have been computed at $d=0.4$ and one or two fields.
+The strain calculations use boxes of $3\times3$ and $6\times6$ skyrmions at fixed skyrmion density; the density was not optimized, and thermal fluctuations, which act on a nearly degenerate set of staggered states, are outside the scope.
+We have no closed expressions for the mixing $V$ and for the cubic coefficient $c_3$.
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+A skyrmion in a collinear three-sublattice antiferromagnet has an internal coordinate, the relative position of two sublattice skyrmions, that softens before the host becomes noncollinear.
+On the mirror line of the three-coupling triangular model this coordinate is an $E_2$ doublet.
+The symmetry allows three couplings, and each has a visible consequence: mixing with the elliptic mode sets the threshold beyond the continuum value $d^{2}F(h/d^{2})/3$, the cubic invariant locks the shift to bond directions and makes the edge of the strip in $\delta$ first order, and the linear coupling to shear turns a lattice of shifted skyrmions into a ferroelastic crystal.
+The numerical results indicate that the ferroelastic distortion appears together with the shift or shortly after it.
+
+%======================================================================
+\begin{acknowledgments}
+This work was supported by the National Research Foundation of Korea (Grant No.~NRF-2023R1A2C1006050).
+An AI assistant (Claude, Anthropic; models Opus 5.5 and Fable 5.2) was used to write and run the simulation and figure scripts, to check derivations, to search the literature and to draft and edit the manuscript.
+The author verified the calculations and takes responsibility for all content.
+\end{acknowledgments}
+
+\section*{Data availability}
+The scripts, the relaxed spin configurations and the data of all figures and tables are available at
+\url{https://github.com/cywon-commits/skyrmion-sublattice-shift-ferroelastic}; each figure is produced by \texttt{scripts/paper\_figures.py}.
+
+%======================================================================
+\appendix
+
+\section{Transformation rules and the mode schematic}
+\label{app:symmetry}
+
+We choose the $x$ axis along a nearest-neighbor bond through a $B$ site.
+The generators of $C_{6v}$ on the mirror line act as
+$C_6$: $\psi\to e^{-2\pi i/3}\psi$, $\varepsilon\to e^{2\pi i/3}\varepsilon$, $\phi_1\to-\phi_1$,
+and the mirror that contains the $x$ axis and maps each sublattice onto itself: $\psi\to\psi^{*}$, $\varepsilon\to\varepsilon^{*}$, $\phi_1\to\phi_1$.
+Off the mirror line $C_6$ is a symmetry only together with $\delta\to-\delta$, which allows the term $\delta\,\phi_1$.
+The invariants up to third order in $\psi$ and $\varepsilon$ are $|\psi|^{2}$, $|\varepsilon|^{2}$, $\re(\psi\varepsilon)$, $\re\psi^{3}$, $\re\varepsilon^{3}$, $\re(\psi^{*2}\varepsilon)$ and $\re(\psi^{*}\varepsilon^{2})$; the coefficients are real.
+The same argument applied to two neighboring skyrmions connected by a bond of angle $\varphi_{ij}$ gives the two bilinear couplings of Sec.~\ref{sec:lattice} and the two force terms of Eq.~\eqref{eq:force}.
+The locked directions found numerically are $\alpha=60^{\circ}$, $180^{\circ}$ and $300^{\circ}$, the directions from an $A$ site to its nearest $C$ sites, which corresponds to $c_3>0$ in Eq.~\eqref{eq:landau}.
+Figure~\ref{fig:modes} sketches the four modes.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{paper_figS1_modes_schematic.pdf}
+\caption{Modes of one skyrmion and of the skyrmion lattice classified by $C_{6v}$ (schematic): $A$--$C$ shift ($E_2$, $\psi$), elliptic deformation ($E_2$, $q$), radius difference ($B$; $A_1$ of $C_{3v}$) and lattice strain ($E_2$, $\varepsilon$), with the couplings of Table~\ref{tab:modes}.}
+\label{fig:modes}
+\end{figure*}
+
+\section{Radial reductions}
+\label{app:radial}
+
+\emph{Antisymmetric operator.}
+On the mirror line the Hessian for $(\bm\eta,0,-\bm\eta)$ is $H_-=-\JCA\,\mathsf L-\lambda_a(\bm x)$, where $\mathsf L=3+\tfrac34\nabla^{2}+\tfrac32d\,\mathcal D$ is the continuum limit of the bond sum, with $\mathcal D$ the first-order DMI operator, and $\lambda_a$ is the local field on sublattice $A$.
+With the covariant derivative $D_i=\partial_i-d\,\bm k_i\times$ ($\bm k_x=\hat{\bm y}$, $\bm k_y=-\hat{\bm x}$),
+\begin{align}
+\langle\bm s,\mathsf L\,\bm s'\rangle=\int\Big[&\big(3+\tfrac34d^{2}\big)\bm s\!\cdot\!\bm s'+\tfrac34d^{2}s_zs'_z\notag\\
+&-\tfrac34D_i\bm s\!\cdot\!D_i\bm s'\Big],
+\end{align}
+which shows the anisotropy and the gauge curvature of order $d^{2}$.
+Using the equilibrium condition of the texture one arrives at Eq.~\eqref{eq:Hminus}; the background is a chiral magnet with stiffness $\tfrac34$, DMI $\tfrac32d$ and field $h/J_\Sigma$ in units of $J_\Sigma$.
+For $\bm\eta=p(r)\cos m\varphi\,\bm e_1+q(r)\sin m\varphi\,\bm e_2$ in the local frame of the skyrmion the operator becomes a $2\times2$ radial matrix with
+\begin{align}
+M_{pp}&=\JCA\Big[\tfrac34\Big(\theta'^{2}+\frac{m^{2}+\cos^{2}\theta}{r^{2}}\Big)\notag\\
+&\qquad-\tfrac32d\Big(\theta'-\frac{\sin\theta\cos\theta}{r}\Big)\Big]+U,\notag\\
+M_{qq}&=\tfrac34\JCA\frac{m^{2}+1}{r^{2}}+U,\notag\\
+M_{pq}&=m\,\JCA\Big[\tfrac32\frac{\cos\theta}{r^{2}}+\tfrac32d\,\frac{\sin\theta}{r}\Big],
+\end{align}
+plus the radial derivative terms, and $U=-(1-\JCA)\rho+h\cos\theta$.
+The sector $m=1$ gives Eq.~\eqref{eq:eig}, $m=0$ gives the operator $K_0$ of Eq.~\eqref{eq:phi1}.
+That $G$ annihilates the translation modes was verified numerically to $10^{-8}$.
+
+\emph{Off the mirror line.}
+The reduced theory of Sec.~\ref{sec:strip} consists of (i) Eq.~\eqref{eq:phi1} for $\phi_1(r)$, (ii) the $m=1$ eigenvalue problem with the additional masses $3u\phi_1^{2}$ and $u\phi_1^{2}$ on the two components, and (iii) the effective quartic coefficient, obtained from $b_0=(u\pi/2A_c)\int r\,dr\,(3p^{4}+3q^{4}+2p^{2}q^{2})$ minus the contribution of the canting fluctuations with $m=0$ and $2$.
+At $b=1.56$ it gives $P_{s0}=0.176\,d^{2}$ and $P_{m0}=-0.077\,d^{2}$.
+
+\section{Fold of the threshold line}
+\label{app:fold}
+
+Projecting Eq.~\eqref{eq:phi1} on the soft radius-difference mode and the doublet problem on its lowest mode gives Eqs.~\eqref{eq:foldeqs}; $\alpha$ and $\beta$ are overlap integrals of the mode profiles.
+On the threshold line the second equation gives $u\phi_1^{2}=y/\alpha$.
+Inserting this into the first,
+\begin{equation}
+\varsigma\,\delta=\phi_1\big[3(\Delta-y)+\beta u\phi_1^{2}\big]=\sqrt{\frac{y}{\alpha u}}\,\big(3\Delta-\kappa y\big),
+\end{equation}
+which is Eq.~\eqref{eq:foldline}.
+The maximum of $\delta(y)$ lies at $y^{*}=\Delta/\kappa$, which gives $\delta_e$ of Eq.~\eqref{eq:fold}.
+For the lattice thresholds at $d=0.4$, $h=0.25$ the same form with $\kappa=1.32$ gives a fold at $\delta=0.067$ and $P\simeq0$, the point $\delta_t$ where the continuous onset ends; the strip continues to $\delta_e$ along the first-order branch, which lies outside this description.
+
+\section{Numerical methods}
+\label{app:numerics}
+
+\emph{Single skyrmion.}
+Energies are minimized on $72\times72$ periodic lattices (checked against $108\times108$ for the elongation instability) to a relative precision of $10^{-12}$.
+Thresholds are zeros of the lowest doublet of the Hessian in the tangent space of the relaxed state, obtained by scanning $\JCA$ with a resolution of $\pm0.001$ in $P$.
+First-order transitions are located by following the shifted branch from $\delta=0.07$ and comparing with the symmetric state relaxed from scratch.
+Landau coefficients are obtained from energies along the soft eigenvector, and the effective quartic coefficient from one linear solve with the full Hessian.
+
+\emph{Skyrmion lattice.}
+Boxes contain $3\times3$ or $6\times6$ skyrmions at spacing $18$.
+Simple shear uses the periods $\bm T_1=54\,\bm a_1$, $\bm T_2=54\,\bm a_2+m\,\bm a_1$ at constant area.
+Stretches along a bond or along a bisector change the number of sites; for these we subtract the energy of the collinear background and correct for the change of area ($-0.08\%$ to $-0.31\%$) with the pressure of the hexagonal skyrmion lattice, $p=dE/d\ln A$, which is the same for staggered and aligned states within $0.1\%$.
+Each state is relaxed from several initial arrangements of the shift directions (eight in the $3\times3$ boxes: symmetric, three-sublattice and six aligned directions; in the $6\times6$ box also rows, zigzag and two random arrangements), and the lowest is kept.
+The differences of energies per skyrmion are resolved to about $1\times10^{-4}$.
+
+\bibliographystyle{\draftbibstyle}
+\bibliography{refs}
+
+\end{document}

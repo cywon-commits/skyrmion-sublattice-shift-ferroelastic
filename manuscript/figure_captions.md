@@ -1,5 +1,7 @@
 # Figure captions (draft, 2026-12-11)
 
+> 2026-12-17: the captions in `main.tex` are now the current ones (figure 3 shows the d = 0.3 and 0.6 onsets instead of a bound; figure 4(b) uses the lattice b_eff of README section 14). This file is kept as the earlier draft.
+
 Order follows the guide: claim, panels, symbols, parameters, errors. Units: J_AB = 1, lengths in the lattice constant a. Not yet checked against the manuscript text.
 
 **Fig. 1.** A skyrmion of the three-sublattice collinear state is three overlapping sublattice skyrmions, and its internal modes are the relative position and size of the A and C parts.

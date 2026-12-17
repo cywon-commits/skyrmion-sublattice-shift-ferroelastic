@@ -159,12 +159,13 @@ def fig3():
     fig, ax = plt.subplots(figsize=(COL1, 2.6)); u = r[r.kind == 'universal']
     ax.plot(u.b, u.P_star_over_d2, '-', color=INK, label='continuum, $d \\to 0$'); ax.plot(bp.b, bp.P_BP, '--', color=INK2, label='Belavin–Polyakov profile')
     sc = r[r.kind == 'self-consistent']; ax.plot(sc.b, sc.P_star_over_d2, 's', color=INK, mfc='white', ms=4, mew=0.8, label='continuum, finite $d$')
-    mk = {0.3: '^', 0.4: 'o', 0.5: 'D'}
+    mk = {0.3: '^', 0.4: 'o', 0.5: 'D', 0.6: 'v'}
     for _, q in hs.iterrows():
-        b = q.h / q.d ** 2
-        if q.d == 0.3: ax.annotate('', (b, 0.25), (b, 0.29), arrowprops=dict(arrowstyle='->', color=AQUA, lw=0.8)); ax.plot(b, 0.29, '_', color=AQUA, ms=7, mew=1.2); continue
-        ax.plot(b, (1 - 2 * q.J_star) / q.d ** 2, mk[q.d], color=AQUA, **MK)
-    for d_, m_ in mk.items(): ax.plot([], [], m_, color=AQUA, **MK, label=f'lattice, $d = {d_}$' + (' (bound)' if d_ == 0.3 else ''))
+        if q.d == 0.3: continue                       # the scan of mirror_onset.py gave only a bound; value below
+        ax.plot(q.h / q.d ** 2, (1 - 2 * q.J_star) / q.d ** 2, mk[q.d], color=GREEN, **MK)
+    for d_, h_, P_ in ((0.3, 0.140625, 0.0170), (0.6, 0.5625, 0.0912)):   # mirror-line onsets of generic_followup.py width (README 9-1, 11)
+        ax.plot(h_ / d_ ** 2, P_ / d_ ** 2, mk[d_], color=GREEN, **MK)
+    for d_, m_ in mk.items(): ax.plot([], [], m_, color=GREEN, **MK, label=f'lattice, $d = {d_}$')
     ax.set_xscale('log'); ax.set_xticks([1.3, 2, 3, 5, 8, 16]); ax.xaxis.set_major_formatter(mt.FormatStrFormatter('%g')); ax.xaxis.set_minor_formatter(mt.NullFormatter())
     ax.set_xlabel('$b = h/d^2$'); ax.set_ylabel('$P^*/d^2$'); ax.set_ylim(0.1, 0.5); ax.legend(loc='upper left', fontsize=6.5)
     save(fig, 'paper_fig3_threshold_scaling')
@@ -175,12 +176,12 @@ def fig4():
     on = pd.read_csv('data/generic_onset_summary.csv', skiprows=1); on = on[(on.d == 0.4) & (on.h == 0.25)]
     cont = np.array(on[on.status == 'onset'][['delta', 'P_star']].values.tolist() + [[0.07, 0.0]])
     cc = pd.read_csv('data/onset_curves_continuum.csv').dropna(); ts = pd.read_csv('data/threshold_shift_check.csv')
-    lat_b = np.array([[0, 4.2], [0.02, 4.2], [0.04, 4.7], [0.06, 2.8], [0.07, 0.65]]); lat_e = np.array([0, 0, 0, 0, 0.25])
+    lat_b = np.array([[0, 9.2], [0.02, 8.8], [0.04, 8.0], [0.06, 4.8], [0.07, 2.0]])   # README 14: b_eff = b0 - 2 g.H^-1.g (replaces the section-10 estimates)
     fig, axs = plt.subplots(1, 3, figsize=(COL2, 2.2)); lab = {'continuum': ('bare continuum', S3, '--'), 'continuum + doublet offset': ('continuum + $\\Delta P_{\\rm hyb}$', S2, '-')}
     for m, g in cc.groupby('model'):
         l, c, ls = lab[m]; axs[0].plot(g.delta, g.P_star, ls, color=c, label=l); axs[1].plot(g.delta, g.beff / g.beff.iloc[0], ls, color=c, label=l)
     axs[0].plot(cont[:, 0], cont[:, 1], 'o', color=INK, **MK, label='lattice', zorder=3); axs[0].axhline(0, color=INK2, lw=0.5, ls=':')
-    axs[1].errorbar(lat_b[:, 0], lat_b[:, 1] / 4.2, yerr=lat_e / 4.2, fmt='o', color=INK, capsize=2, elinewidth=0.8, label='lattice', zorder=3, **MK); axs[1].axhline(0, color=INK2, lw=0.5, ls=':')
+    axs[1].plot(lat_b[:, 0], lat_b[:, 1] / lat_b[0, 1], 'o', color=INK, label='lattice', zorder=3, **MK); axs[1].axhline(0, color=INK2, lw=0.5, ls=':')
     for m, (l, c, ls) in lab.items():
         g = ts[ts.model == m]; axs[2].plot(g.delta, g.phi1_over_delta, ls + 'o', color=c, label=l, **MK)
     g = ts[ts.model == 'continuum']; axs[2].plot(g.delta, g.phi1_lattice, 'o', color=INK, label='lattice', zorder=3, **MK)
