@@ -1,137 +1,168 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem{Bogdanov1989}
+\bibitem[Bogdanov and Yablonskii(1989)]{Bogdanov1989}
 A.~N. Bogdanov and D.~A. Yablonskii.
 \newblock Thermodynamically stable ``vortices'' in magnetically ordered
   crystals. {T}he mixed state of magnets.
-\newblock {\em Sov. Phys. JETP}, 68:101, 1989.
+\newblock \emph{Sov. Phys. JETP}, 68:\penalty0 101, 1989.
+\newblock URL \url{https://ns.jetp.ras.ru/cgi-bin/e/index/r/95/1/p178?a=list}.
 
-\bibitem{Bogdanov1994}
+\bibitem[Bogdanov and Hubert(1994)]{Bogdanov1994}
 A.~Bogdanov and A.~Hubert.
 \newblock Thermodynamically stable magnetic vortex states in magnetic crystals.
-\newblock {\em J. Magn. Magn. Mater.}, 138:255, 1994.
+\newblock \emph{J. Magn. Magn. Mater.}, 138:\penalty0 255--269, 1994.
+\newblock \doi{10.1016/0304-8853(94)90046-9}.
 
-\bibitem{Muhlbauer2009}
+\bibitem[M{\"u}hlbauer et~al.(2009)M{\"u}hlbauer, Binz, Jonietz, Pfleiderer,
+  Rosch, Neubauer, Georgii, and B{\"o}ni]{Muhlbauer2009}
 S.~M{\"u}hlbauer, B.~Binz, F.~Jonietz, C.~Pfleiderer, A.~Rosch, A.~Neubauer,
   R.~Georgii, and P.~B{\"o}ni.
 \newblock Skyrmion lattice in a chiral magnet.
-\newblock {\em Science}, 323:915, 2009.
+\newblock \emph{Science}, 323:\penalty0 915--919, 2009.
+\newblock \doi{10.1126/science.1166767}.
 
-\bibitem{Nagaosa2013}
+\bibitem[Nagaosa and Tokura(2013)]{Nagaosa2013}
 Naoto Nagaosa and Yoshinori Tokura.
 \newblock Topological properties and dynamics of magnetic skyrmions.
-\newblock {\em Nat. Nanotechnol.}, 8:899, 2013.
+\newblock \emph{Nat. Nanotechnol.}, 8:\penalty0 899--911, 2013.
+\newblock \doi{10.1038/nnano.2013.243}.
 
-\bibitem{Barker2016}
+\bibitem[Barker and Tretiakov(2016)]{Barker2016}
 Joseph Barker and Oleg~A. Tretiakov.
 \newblock Static and dynamical properties of antiferromagnetic skyrmions in the
   presence of applied current and temperature.
-\newblock {\em Phys. Rev. Lett.}, 116:147203, 2016.
+\newblock \emph{Phys. Rev. Lett.}, 116:\penalty0 147203, 2016.
+\newblock \doi{10.1103/PhysRevLett.116.147203}.
 
-\bibitem{Zhang2016}
+\bibitem[Zhang et~al.(2016)Zhang, Zhou, and Ezawa]{Zhang2016}
 Xichao Zhang, Yan Zhou, and Motohiko Ezawa.
 \newblock Antiferromagnetic skyrmion: stability, creation and manipulation.
-\newblock {\em Sci. Rep.}, 6:24795, 2016.
+\newblock \emph{Sci. Rep.}, 6:\penalty0 24795, 2016.
+\newblock \doi{10.1038/srep24795}.
 
-\bibitem{Okubo2012}
-Tsuyoshi Okubo, Sungki Chung, and Hikaru Kawamura.
-\newblock Multiple-$q$ states and the skyrmion lattice of the
-  triangular-lattice {H}eisenberg antiferromagnet under magnetic fields.
-\newblock {\em Phys. Rev. Lett.}, 108:017206, 2012.
-
-\bibitem{Rosales2015}
+\bibitem[Rosales et~al.(2015)Rosales, Cabra, and Pujol]{Rosales2015}
 H.~D. Rosales, D.~C. Cabra, and Pierre Pujol.
 \newblock Three-sublattice skyrmion crystal in the antiferromagnetic triangular
   lattice.
-\newblock {\em Phys. Rev. B}, 92:214439, 2015.
+\newblock \emph{Phys. Rev. B}, 92:\penalty0 214439, 2015.
+\newblock \doi{10.1103/PhysRevB.92.214439}.
 
-\bibitem{Osorio2017}
+\bibitem[Osorio et~al.(2017)Osorio, Rosales, Sturla, and Cabra]{Osorio2017}
 S.~A. Osorio, H.~D. Rosales, M.~B. Sturla, and D.~C. Cabra.
 \newblock Composite spin crystal phase in antiferromagnetic chiral magnets.
-\newblock {\em Phys. Rev. B}, 96:024404, 2017.
+\newblock \emph{Phys. Rev. B}, 96:\penalty0 024404, 2017.
+\newblock \doi{10.1103/PhysRevB.96.024404}.
 
-\bibitem{Mohylna2022}
+\bibitem[Mohylna et~al.(2022)Mohylna, G{\'o}mez~Albarrac{\'i}n,
+  {\v{Z}}ukovi{\v{c}}, and Rosales]{Mohylna2022}
 M.~Mohylna, F.~A. G{\'o}mez~Albarrac{\'i}n, M.~{\v{Z}}ukovi{\v{c}}, and H.~D.
   Rosales.
 \newblock Spontaneous antiferromagnetic skyrmion/antiskyrmion lattice and
   spiral spin-liquid states in the frustrated triangular lattice.
-\newblock {\em Phys. Rev. B}, 106:224406, 2022.
+\newblock \emph{Phys. Rev. B}, 106:\penalty0 224406, 2022.
+\newblock \doi{10.1103/PhysRevB.106.224406}.
 
-\bibitem{Hayami2024}
+\bibitem[Hayami(2024)]{Hayami2024}
 Satoru Hayami.
 \newblock Three-sublattice antiferro-type and ferri-type skyrmion crystals in
-  centrosymmetric magnets.
-\newblock {\em Phys. Rev. B}, 109:014415, 2024.
+  magnets without the {D}zyaloshinskii-{M}oriya interaction.
+\newblock \emph{Phys. Rev. B}, 109:\penalty0 014415, 2024.
+\newblock \doi{10.1103/PhysRevB.109.014415}.
 
-\bibitem{Lau2025}
+\bibitem[Lau et~al.(2025)Lau, H{\"a}usler, and Thorwart]{Lau2025}
 Michael Lau, Wolfgang H{\"a}usler, and Michael Thorwart.
 \newblock Moving skyrmions in antiferromagnets by sublattice displacements.
-\newblock {\em Phys. Rev. B}, 111:144411, 2025.
+\newblock \emph{Phys. Rev. B}, 111:\penalty0 144411, 2025.
+\newblock \doi{10.1103/PhysRevB.111.144411}.
 
-\bibitem{WonStuffed}
+\bibitem[Won(2026{\natexlab{a}})]{WonStuffed}
 Changyeon Won.
 \newblock Three-coupling triangular-lattice {H}eisenberg antiferromagnet:
   collinear and noncollinear ground states.
-\newblock in preparation (repository stuffed-honeycomb-magnetism).
+\newblock in preparation, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://github.com/cywon-commits/stuffed-honeycomb-magnetism}.
 
-\bibitem{Osorio2019}
+\bibitem[Osorio et~al.(2019)Osorio, Sturla, Rosales, and Cabra]{Osorio2019}
 S.~A. Osorio, M.~B. Sturla, H.~D. Rosales, and D.~C. Cabra.
 \newblock From skyrmions to {$\mathbb{Z}_2$} vortices in distorted chiral
   antiferromagnets.
-\newblock {\em Phys. Rev. B}, 100:220404(R), 2019.
+\newblock \emph{Phys. Rev. B}, 100:\penalty0 220404(R), 2019.
+\newblock \doi{10.1103/PhysRevB.100.220404}.
 
-\bibitem{Wan2018}
+\bibitem[Wen et~al.(2026)Wen, Cen, and Kee]{Wen2026}
+Bogeng Wen, Jiefu Cen, and Hae-Young Kee.
+\newblock Ferrichiral skyrmions with sublattice-resolved chirality in an
+  extended {K}itaev model on the triangular lattice.
+\newblock \emph{Phys. Rev. B}, 113:\penalty0 144432, 2026.
+\newblock \doi{10.1103/ljrz-1h8y}.
+
+\bibitem[Wan et~al.(2018)Wan, Hu, and Wang]{Wan2018}
 Xuejin Wan, Yangfan Hu, and Biao Wang.
 \newblock Exchange-anisotropy-induced intrinsic distortion, structural
   transition, and rotational transition in skyrmion crystals.
-\newblock {\em Phys. Rev. B}, 98:174427, 2018.
+\newblock \emph{Phys. Rev. B}, 98:\penalty0 174427, 2018.
+\newblock \doi{10.1103/PhysRevB.98.174427}.
 
-\bibitem{HuWang2016}
+\bibitem[Hu and Wang(2016)]{HuWang2016}
 Yangfan Hu and Biao Wang.
 \newblock Emergent elasticity of skyrmion crystal in chiral magnets: the
-  constitutive equations, 2016.
-\newblock arXiv:1608.04840.
+  constitutive equations.
+\newblock arXiv:1608.04840, 2016.
+\newblock URL \url{https://arxiv.org/abs/1608.04840}.
 
-\bibitem{Gen2023}
+\bibitem[Gen et~al.(2023)Gen, Takagi, Watanabe, Kitou, Sagayama, Matsuyama,
+  Kohama, Ikeda, {\=O}nuki, Kurumaji, Arima, and Seki]{Gen2023}
 Masaki Gen, Rina Takagi, Yoshito Watanabe, Shunsuke Kitou, Hajime Sagayama,
   Naofumi Matsuyama, Yoshimitsu Kohama, Akihiko Ikeda, Yoshichika {\=O}nuki,
   Takashi Kurumaji, Taka-hisa Arima, and Shinichiro Seki.
 \newblock Rhombic skyrmion lattice coupled with orthorhombic structural
   distortion in {EuAl$_4$}.
-\newblock {\em Phys. Rev. B}, 107:L020410, 2023.
+\newblock \emph{Phys. Rev. B}, 107:\penalty0 L020410, 2023.
+\newblock \doi{10.1103/PhysRevB.107.L020410}.
 
-\bibitem{Belavin1975}
+\bibitem[Belavin and Polyakov(1975)]{Belavin1975}
 A.~A. Belavin and A.~M. Polyakov.
 \newblock Metastable states of two-dimensional isotropic ferromagnets.
-\newblock {\em JETP Lett.}, 22:245, 1975.
+\newblock \emph{JETP Lett.}, 22:\penalty0 245, 1975.
 
-\bibitem{Thiele1973}
+\bibitem[Thiele(1973)]{Thiele1973}
 A.~A. Thiele.
 \newblock Steady-state motion of magnetic domains.
-\newblock {\em Phys. Rev. Lett.}, 30:230, 1973.
+\newblock \emph{Phys. Rev. Lett.}, 30:\penalty0 230--233, 1973.
+\newblock \doi{10.1103/PhysRevLett.30.230}.
 
-\bibitem{Aizu1970}
-Keitsiro Aizu.
+\bibitem[Aizu(1970)]{Aizu1970}
+K{\^e}itsiro Aizu.
 \newblock Possible species of ferromagnetic, ferroelectric, and ferroelastic
   crystals.
-\newblock {\em Phys. Rev. B}, 2:754, 1970.
+\newblock \emph{Phys. Rev. B}, 2:\penalty0 754--772, 1970.
+\newblock \doi{10.1103/PhysRevB.2.754}.
 
-\bibitem{Salje2012}
+\bibitem[Salje(2012)]{Salje2012}
 Ekhard K.~H. Salje.
 \newblock Ferroelastic materials.
-\newblock {\em Annu. Rev. Mater. Res.}, 42:265, 2012.
+\newblock \emph{Annu. Rev. Mater. Res.}, 42:\penalty0 265--283, 2012.
+\newblock \doi{10.1146/annurev-matsci-070511-155022}.
 
-\bibitem{Kawamura1984}
+\bibitem[Kawamura and Miyashita(1984)]{Kawamura1984}
 Hikaru Kawamura and Seiji Miyashita.
 \newblock Phase transition of the two-dimensional {H}eisenberg antiferromagnet
   on the triangular lattice.
-\newblock {\em J. Phys. Soc. Jpn.}, 53:4138, 1984.
+\newblock \emph{J. Phys. Soc. Jpn.}, 53:\penalty0 4138--4154, 1984.
+\newblock \doi{10.1143/JPSJ.53.4138}.
 
-\bibitem{WonMain}
+\bibitem[Won(2026{\natexlab{b}})]{WonMain}
 Changyeon Won.
 \newblock Correspondence of topological defects across the
   collinear--noncollinear transition.
-\newblock in preparation (repository
-  collinear-noncollinear-defect-correspondence).
+\newblock in preparation, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://github.com/cywon-commits/collinear-noncollinear-defect-correspondence}.
 
 \end{thebibliography}
