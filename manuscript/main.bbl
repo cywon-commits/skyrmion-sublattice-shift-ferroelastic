@@ -129,7 +129,8 @@ Masaki Gen, Rina Takagi, Yoshito Watanabe, Shunsuke Kitou, Hajime Sagayama,
 \bibitem[Belavin and Polyakov(1975)]{Belavin1975}
 A.~A. Belavin and A.~M. Polyakov.
 \newblock Metastable states of two-dimensional isotropic ferromagnets.
-\newblock \emph{JETP Lett.}, 22:\penalty0 245, 1975.
+\newblock \emph{JETP Lett.}, 22:\penalty0 245--248, 1975.
+\newblock URL \url{http://www.jetpletters.ru/ps/1529/article_23383.shtml}.
 
 \bibitem[Thiele(1973)]{Thiele1973}
 A.~A. Thiele.
@@ -159,8 +160,8 @@ Hikaru Kawamura and Seiji Miyashita.
 
 \bibitem[Won(2026{\natexlab{b}})]{WonMain}
 Changyeon Won.
-\newblock Correspondence of topological defects across the
-  collinear--noncollinear transition.
+\newblock Topological defect correspondence across a collinear-to-noncollinear
+  transition.
 \newblock in preparation, 2026{\natexlab{b}}.
 \newblock URL
   \url{https://github.com/cywon-commits/collinear-noncollinear-defect-correspondence}.
