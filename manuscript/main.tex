@@ -59,7 +59,7 @@ Three symmetry-allowed couplings then organize the results:
 a bilinear mixing that raises the threshold, a cubic invariant that locks the displacement to three bond directions, and a linear coupling to lattice strain.
 Away from the mirror line the instability survives in a strip of half-width $\simeq 0.2\,d$ that ends in a fold with a first-order segment, which a reduced continuum theory describes in closed form.
 In a skyrmion lattice the linear coupling makes the state with aligned displacements ferroelastic:
-in numerical minimizations the lattice stretches spontaneously by up to $10\%$ perpendicular to the common displacement, starting together with the displacement or after a narrow, nearly degenerate interval, depending on the field.
+in numerical minimizations the lattice stretches spontaneously by up to about $10\%$ perpendicular to the common displacement, starting together with the displacement or after a narrow, nearly degenerate interval, depending on the field.
 \end{abstract}
 
 \maketitle
@@ -135,7 +135,12 @@ For $d=h=0$ the classical ground state is the collinear state with $B$ antiparal
 The boundary $P=0$ is the triangle inequality for the lengths $1/J$.
 Sublattice $B$, which carries the two strong couplings, is the hub.
 We describe the collinear state by the sublattice directors $\bn_A=\bm S_A$, $\bn_B=-\bm S_B$ and $\bn_C=\bm S_C$, which coincide in the uniform state, $\bn_A=\bn_B=\bn_C\equiv\bn$.
-In a field the up-up-down state $\bn=\hat{\bm z}$ remains the ground state down to $P_b<0$; on the mirror line the optical gap at the zone center is $3P+h$, so that $P_b=-h/3$.
+In a field the up-up-down state $\bn=\hat{\bm z}$ remains stable down to a negative value $P_b$ (Appendix~\ref{app:bulk}),
+\begin{equation}
+P_b=-\frac h3\Big(2\JCA-\frac h3\Big)=-\frac h3\Big[1-\frac{\delta^{2}}{1-h/3}\Big],
+\label{eq:Pb}
+\end{equation}
+which is $-h/3$ on the mirror line and depends on $\delta$ only at second order.
 
 For $P>P_b$, DMI and field stabilize N\'eel skyrmions of $\bn$.
 Each sublattice director carries the skyrmion number $Q=-1$ [Figs.~\ref{fig:textures}(c)--\ref{fig:textures}(e)]: the skyrmion is three sublattice skyrmions on top of each other.
@@ -462,7 +467,7 @@ This is consistent with the discontinuity required by symmetry, because the cubi
 Measured on the lattice at $P=\Pst+0.004$ in the normalization of a unit eigenvector, $c_3=1.9\times10^{-4}$ and $b=9.2\times10^{-3}$ ($d=0.4$, $h=0.25$); the jump $\sim2c_3/b$ corresponds to a core separation of the order of $10^{-2}$ lattice constants.
 The cubic term has two sources of similar size: a direct cubic vertex of the shift, which continuous rotations forbid, and an allowed vertex of two shifts and one elliptic deformation combined with the mixing of Eq.~\eqref{eq:twolevel}.
 Both need the third-order lattice term once.
-Below the onset the cubic term locks $\alpha$ to the three directions of the nearest-neighbor $A$--$C$ bonds [Fig.~\ref{fig:onset}(f)], and the skyrmion elongates [Figs.~\ref{fig:onset}(b)--\ref{fig:onset}(d)] until it runs out into a stripe at $P\simeq-0.07$, shortly before $P_b=-0.083$.
+Below the onset the cubic term locks $\alpha$ to the three directions of the nearest-neighbor $A$--$C$ bonds [Fig.~\ref{fig:onset}(f)], and the skyrmion elongates [Figs.~\ref{fig:onset}(b)--\ref{fig:onset}(d)] until it runs out into a stripe at $P\simeq-0.07$, shortly before $P_b=-0.083$ [Eq.~\eqref{eq:Pb}].
 
 Off the mirror line the two ingredients of the jump change in opposite directions (Table~\ref{tab:landau}).
 The effective quartic coefficient is $b=b_0-2\,\bm g\!\cdot\!H^{-1}\bm g$, where $\bm g$ couples $|\psi|^{2}$ to all other modes.
@@ -574,10 +579,10 @@ $\lambda^{2}/2C$ is nearly independent of $P$ ($\simeq0.008$ for simple shear at
 Table~\ref{tab:ferro} and Figs.~\ref{fig:ferro}(c) and \ref{fig:ferro}(d) give the result with the bisector strain and the cubic elastic term.
 At $h=0.25$ the strained state is lower by $7\times10^{-4}$ per skyrmion at $P=0$ and at the resolution limit at $P=0.02$: the ferroelastic transition lies at $P_{\rm fe}\simeq0.01$--$0.02$, within $0.01$--$0.02$ of the onset of the shift in the lattice, $P_s\simeq0.03$.
 At $h=0.35$, where $\lambda^{2}/2C$ is three times smaller, the two states are degenerate within $2\times10^{-4}$ for $0.02\ge P\ge-0.02$, and the strained state is clearly lower only below $P\simeq-0.03$.
-The spontaneous strain grows with the shift and reaches $|\varepsilon^{*}|\simeq0.08$ at $P=-0.04$; the optimal simple shear reaches $0.12$ at $P=-0.08$, next to the bulk transition ($h=0.25$).
+The spontaneous strain grows with the shift and reaches $|\varepsilon^{*}|\simeq0.08$ at $P=-0.04$ and $0.13$ at $P=-0.08$, next to the bulk transition at $P_b=-0.083$ ($h=0.25$).
 
 \begin{table*}
-\caption{Aligned skyrmion lattice under strain, $d=0.4$. $\sigma$: linear coupling of Eq.~\eqref{eq:Eal} for simple shear (s) and for the bisector stretch (b); $E^{*}$: energy relative to the rigid hexagonal lattice, per skyrmion; $\varepsilon^{*}$: optimal bisector strain. Energy resolution: about $1\times10^{-4}$.}
+\caption{Aligned skyrmion lattice under strain, $d=0.4$. $\sigma$: linear coupling of Eq.~\eqref{eq:Eal} for simple shear (s) and for the bisector stretch (b); $E^{*}$: energy relative to the rigid hexagonal lattice, per skyrmion; $\varepsilon^{*}$: optimal bisector strain. For $P\le-0.04$ the bisector values rest on two strain magnitudes ($0.111$, $0.222$) instead of three. Energy resolution: about $1\times10^{-4}$.}
 \label{tab:ferro}
 \begin{ruledtabular}
 \begin{tabular}{ccccccc}
@@ -587,10 +592,12 @@ $h$ & $P$ & $\sigma_{\rm s}$ & $\sigma_{\rm b}$ & $E^{*}_{\rm s}$ ($10^{-4}$) & 
 0.25 & $0$     & 0.081 & 0.106 & $+1.3$  & $-6.6$ & 0.037\\
 0.25 & $-0.02$ & 0.143 & 0.181 & $-2.6$  & $-21$  & 0.058\\
 0.25 & $-0.04$ & 0.215 & 0.276 & $-19$   & $-59$  & 0.081\\
+0.25 & $-0.08$ & 0.454 & 0.536 & $-186$  & $-260$ & 0.126\\
 0.35 & $0.02$  & 0.012 & 0.014 & $0.0$   & $-0.3$ & 0.012\\
 0.35 & $0$     & 0.018 & 0.022 & $-1.5$  & $-2.2$ & 0.020\\
 0.35 & $-0.02$ & 0.044 & 0.050 & $+1.7$  & $-0.3$ & 0.038\\
 0.35 & $-0.04$ & 0.041 & 0.054 & $-1.2$  & $-6.3$ & 0.045\\
+0.35 & $-0.06$ & 0.068 & 0.086 & $-6.0$  & $-15$  & 0.062\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -674,18 +681,69 @@ Figure~\ref{fig:modes} sketches the four modes.
 \label{fig:modes}
 \end{figure*}
 
+\section{Stability of the up-up-down state}
+\label{app:bulk}
+
+Let $\bm a$, $\bm b$, $\bm c$ be uniform transverse deviations of the three sublattices from $(+\hat{\bm z},-\hat{\bm z},+\hat{\bm z})$, with $S^{z}=\pm(1-|\bm u|^{2}/2)$.
+Each site has three neighbors on each of the other two sublattices, and the DMI of a uniform deviation cancels in the bond sum.
+The energy per unit cell to second order is $E_2=\tfrac12\sum_{\mu=x,y}\bm v_\mu^{T}K\,\bm v_\mu$ with $\bm v_\mu=(a_\mu,b_\mu,c_\mu)$ and
+\begin{equation}
+K=3\begin{pmatrix}
+\JAB-\JCA+\eta & \JAB & \JCA\\
+\JAB & \JAB+\JBC-\eta & \JBC\\
+\JCA & \JBC & \JBC-\JCA+\eta
+\end{pmatrix},\qquad \eta=\frac h3 .
+\end{equation}
+Its determinant factorizes,
+\begin{equation}
+\det K=27\,\eta\,\big(P+2\JCA\,\eta-\eta^{2}\big),
+\label{eq:detK}
+\end{equation}
+so that the uniform state becomes unstable at $P=-\eta(2\JCA-\eta)$; with $\JCA=(1-\delta^{2}-P)/2$ this is Eq.~\eqref{eq:Pb}.
+For $h\to0$ the boundary is $P=0$, and the factor $\eta$ is the cost of a rigid rotation of the net moment against the field.
+On the mirror line $\det K=27\,\eta\,(1-\eta)(P+\eta)$: the mode that softens is the antisymmetric canting $\bm a=-\bm c$, $\bm b=0$, with stiffness $3P+h$, and the second zero $h=3$ is the upper end of the up-up-down plateau.
+Equation~\eqref{eq:Pb} gives $P_b=-0.083$, $-0.117$ and $-0.188$ for the fields $h=0.25$, $0.35$ and $0.5625$ used in this paper. Only uniform deviations are considered here.
+
 \section{Radial reductions}
 \label{app:radial}
 
 \emph{Antisymmetric operator.}
-On the mirror line the Hessian for $(\bm\eta,0,-\bm\eta)$ is $H_-=-\JCA\,\mathsf L-\lambda_a(\bm x)$, where $\mathsf L=3+\tfrac34\nabla^{2}+\tfrac32d\,\mathcal D$ is the continuum limit of the bond sum, with $\mathcal D$ the first-order DMI operator, and $\lambda_a$ is the local field on sublattice $A$.
+On the mirror line we set $\JAB=\JBC=1$ and $\JCA=j$, so that $P=1-2j$ and $J_\Sigma=2-j$.
+The sum over the three bonds that connect a site to one neighboring sublattice defines an operator $\mathsf L$ with the continuum limit
+$\mathsf L=3+\tfrac34\nabla^{2}+\tfrac32d\,\mathcal D$, where $\mathcal D$ is the first-order DMI operator.
 With the covariant derivative $D_i=\partial_i-d\,\bm k_i\times$ ($\bm k_x=\hat{\bm y}$, $\bm k_y=-\hat{\bm x}$),
 \begin{align}
 \langle\bm s,\mathsf L\,\bm s'\rangle=\int\Big[&\big(3+\tfrac34d^{2}\big)\bm s\!\cdot\!\bm s'+\tfrac34d^{2}s_zs'_z\notag\\
 &-\tfrac34D_i\bm s\!\cdot\!D_i\bm s'\Big],
 \end{align}
 which shows the anisotropy and the gauge curvature of order $d^{2}$.
-Using the equilibrium condition of the texture one arrives at Eq.~\eqref{eq:Hminus}; the background is a chiral magnet with stiffness $\tfrac34$, DMI $\tfrac32d$ and field $h/J_\Sigma$ in units of $J_\Sigma$.
+
+To leading order the equilibrium texture is $\bm S_A=\bm S_C=\bn$, $\bm S_B=-\bn$, and its energy per unit cell is
+$J_\Sigma\,[\rho-H n_z]$ up to a constant, with
+\begin{equation}
+\rho=3-\bn\!\cdot\!\mathsf L\,\bn\ \ge0,\qquad H=\frac{h}{J_\Sigma}.
+\end{equation}
+This is a chiral magnet with stiffness $\tfrac34$, DMI $\tfrac32d$ and field $H$.
+Half of its second variation on tangent fields is
+\begin{equation}
+G=(3-\mathsf L)-\rho+\tfrac12H\cos\theta\ \ge0,
+\label{eq:G}
+\end{equation}
+where the last two terms come from the constraint $|\bn|=1$; $G$ annihilates the two translation modes.
+
+For the deformation $(\bm\eta,0,-\bm\eta)$ with $\bm\eta\perp\bn$ only the $A$--$C$ bonds and the constraints on $A$ and $C$ contribute to the second variation:
+\begin{equation}
+\delta^{2}E=2\,\langle\bm\eta,H_-\bm\eta\rangle,\qquad H_-=-j\,\mathsf L-\lambda_A ,
+\end{equation}
+where $\lambda_A=\bm S_A\!\cdot\!(\mathsf L\,\bm S_B+j\,\mathsf L\,\bm S_C)-h\,S_A^{z}$ is the Lagrange multiplier of sublattice $A$, i.e., the projection of its local field on the spin.
+On the texture $\lambda_A=-(1-j)(3-\rho)-h\cos\theta$, hence
+\begin{align}
+H_-&=(1-j)(3-\rho)-j\,\mathsf L+h\cos\theta\notag\\
+&=3P-P\rho+j\,\big[(3-\mathsf L)-\rho\big]+h\cos\theta ,
+\end{align}
+where $1-j=P+j$ was used.
+Eliminating the bracket with Eq.~\eqref{eq:G} gives Eq.~\eqref{eq:Hminus} with $\gamma=1-j/2J_\Sigma$.
+The first term is the bulk stiffness of the antisymmetric canting at $h=0$ (Appendix~\ref{app:bulk}), the second lowers it where the texture has gradient energy, the third is the cost of deforming the texture itself, and the last is the local Zeeman term.
 For $\bm\eta=p(r)\cos m\varphi\,\bm e_1+q(r)\sin m\varphi\,\bm e_2$ in the local frame of the skyrmion the operator becomes a $2\times2$ radial matrix with
 \begin{align}
 M_{pp}&=\JCA\Big[\tfrac34\Big(\theta'^{2}+\frac{m^{2}+\cos^{2}\theta}{r^{2}}\Big)\notag\\
@@ -695,7 +753,7 @@ M_{pq}&=m\,\JCA\Big[\tfrac32\frac{\cos\theta}{r^{2}}+\tfrac32d\,\frac{\sin\theta
 \end{align}
 plus the radial derivative terms, and $U=-(1-\JCA)\rho+h\cos\theta$.
 The sector $m=1$ gives Eq.~\eqref{eq:eig}, $m=0$ gives the operator $K_0$ of Eq.~\eqref{eq:phi1}.
-That $G$ annihilates the translation modes was verified numerically to $10^{-8}$.
+That $G$ annihilates the translation modes was verified numerically to $10^{-8}$, and the decomposition of the lattice Hessian into exchange, DMI and Zeeman parts agrees with the terms of $H_-$.
 
 \emph{Off the mirror line.}
 The reduced theory of Sec.~\ref{sec:strip} consists of (i) Eq.~\eqref{eq:phi1} for $\phi_1(r)$, (ii) the $m=1$ eigenvalue problem with the additional masses $3u\phi_1^{2}$ and $u\phi_1^{2}$ on the two components, and (iii) the effective quartic coefficient, obtained from $b_0=(u\pi/2A_c)\int r\,dr\,(3p^{4}+3q^{4}+2p^{2}q^{2})$ minus the contribution of the canting fluctuations with $m=0$ and $2$.
