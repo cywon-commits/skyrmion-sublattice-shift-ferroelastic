@@ -22,7 +22,7 @@
   \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
   \newcommand{\draftbibstyle}{unsrtnat}
 \else
-  \documentclass[aps,prb,twocolumn,superscriptaddress,floatfix,longbibliography]{revtex4-2}
+  \documentclass[aps,prb,reprint,superscriptaddress,floatfix,longbibliography]{revtex4-2}
   \newcommand{\draftbibstyle}{apsrev4-2}
 \fi
 \usepackage{amsmath,amssymb,bm}
@@ -788,7 +788,8 @@ Stretches along a bond or along a bisector change the number of sites; for these
 Each state is relaxed from several initial arrangements of the shift directions (eight in the $3\times3$ boxes: symmetric, three-sublattice and six aligned directions; in the $6\times6$ box also rows, zigzag and two random arrangements), and the lowest is kept.
 The differences of energies per skyrmion are resolved to about $1\times10^{-4}$.
 
-\bibliographystyle{\draftbibstyle}
+% REVTeX chooses apsrev4-2 itself; naming a style here would switch off the article titles in the list
+\ifpreview\bibliographystyle{\draftbibstyle}\fi
 \bibliography{refs}
 
 \end{document}

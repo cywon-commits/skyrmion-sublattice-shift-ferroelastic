@@ -673,7 +673,7 @@ rot120에서는 첫 항이 0이고 둘째 항이 3(s_B − s_C)로, s_A에 수�
 ## 18. 원고 초안 (`manuscript/`)
 
 - `main.tex`: 초안 v1 (2026-12-17), PRB 일반 논문 형식(REVTeX 4.2). REVTeX가 없으면 미리보기 양식으로 컴파일된다(투고 양식 아님). 참고문헌은 2026-12-17에 Crossref로 확인하고 DOI·URL을 달았다(`manuscript/reference_check.md`).
-- `main.pdf`: 미리보기. 컴파일: `cd manuscript && pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+- `main.pdf`: 2026-12-23부터 REVTeX 4.2 (aps, prb, reprint)로 조판한 것, 13쪽. 컴파일: `cd manuscript && pdflatex main && bibtex main && pdflatex main && pdflatex main` (REVTeX 4.2가 설치된 곳에서; 없으면 미리보기 양식으로 조판된다). REVTeX에서는 `\\bibliographystyle`을 쓰지 않는다: 쓰면 참고문헌의 논문 제목이 빠진다.
 - `claims.md`: 주장 목록(C1–C16, 근거 등급, 원고 위치)과 검토 전에 처리할 것.
 - 이 초안에 맞춰 그림 3(d = 0.3의 상한 표시를 9-1절의 값 0.0170으로, d = 0.6 추가)과 그림 4(b)(격자 b_eff를 14절 값으로)를 고쳤다.
 
